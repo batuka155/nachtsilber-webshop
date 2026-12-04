@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <!-- Eigene Grafik © Nachtsilber Interactive. Motiv: Erben der Schwelle – Licht aus einem Tor -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a090c"/>
+      <stop offset="1" stop-color="#17141a"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3e2c8" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#d4675c" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="400" cy="210" r="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f3e2c8" stop-opacity=".25"/>
+      <stop offset=".5" stop-color="#a3332b" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#a3332b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="400" cy="210" r="190" fill="url(#halo)"/>
+  <!-- Mauer mit Tor -->
+  <path fill="#141216" fill-rule="evenodd" d="M150 330V120l40-20h420l40 20v210z M350 330V180a50 50 0 0 1 100 0v150z"/>
+  <path fill="#f3e2c8" opacity=".75" d="M350 330V180a50 50 0 0 1 100 0v150z"/>
+  <!-- Lichtkegel auf Stufen -->
+  <path fill="url(#beam)" d="M350 330h100l120 120H230z"/>
+  <!-- Stufen -->
+  <path fill="#0c0b0e" d="M300 350h200v10H300zM270 375h260v12H270zM240 402h320v14H240zM200 432h400v18H200z"/>
+  <!-- Figur im Gegenlicht -->
+  <path fill="#0c0b0e" d="M392 330l3-30q2-6 5-7l-1-5q0-5 4-5t4 5l-1 5q4 1 5 7l3 30z"/>
+  <g fill="#0c0b0e" opacity=".9">
+    <path d="M190 100l-10-30 20 10 10-24 12 24 18-12-6 32zM610 100l10-30-20 10-10-24-12 24-18-12 6 32z"/>
+  </g>
+</svg>

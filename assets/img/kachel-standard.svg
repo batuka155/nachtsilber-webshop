@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <!-- Eigene Grafik © Nachtsilber Interactive. Motiv: Laternenträgerin über dem Nebelmeer -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b0a0d"/>
+      <stop offset=".7" stop-color="#1d1a20"/>
+      <stop offset="1" stop-color="#28232a"/>
+    </linearGradient>
+    <radialGradient id="moon" cx="560" cy="150" r="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e6ddd2" stop-opacity=".55"/>
+      <stop offset=".25" stop-color="#b9aea4" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#b9aea4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lamp">
+      <stop offset="0" stop-color="#ffd08c"/>
+      <stop offset=".2" stop-color="#e07e3c" stop-opacity=".6"/>
+      <stop offset=".6" stop-color="#a3332b" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#a3332b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c8c0b8" stop-opacity="0"/>
+      <stop offset="1" stop-color="#c8c0b8" stop-opacity=".22"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#sky)"/>
+  <circle cx="560" cy="150" r="150" fill="url(#moon)"/>
+  <circle cx="560" cy="150" r="34" fill="#d8cfc4" opacity=".35"/>
+  <path fill="#1c191f" d="M0 450V340L80 320L150 334L210 304L260 314L320 296L380 316L410 290L426 296L438 236L446 226L454 238L464 286L490 266L520 296L560 288L610 320L670 310L740 340L800 334V450Z"/>
+  <path fill="#1c191f" d="M436 230l4-30 6 30z"/>
+  <rect y="300" width="800" height="150" fill="url(#mist)"/>
+  <path fill="#0a090c" d="M0 450V250q40-6 70 10t60 8 60 20 50 30 40 40l20 92z"/>
+  <g transform="translate(212 300)">
+    <circle cx="26" cy="-24" r="80" fill="url(#lamp)"/>
+    <path fill="#0a090c" d="M-12 0l6-40q3-10 8-13l-2-8q0-9 8-9t8 9l-2 8q7 3 9 13l3 14 12-6 2 4-12 8 3 20z"/>
+    <path fill="#0a090c" d="M-12 0q-10-20-2-44l4 2q-6 20 4 42z"/>
+    <path fill="none" stroke="#0a090c" stroke-width="3" d="M22-30l6 6v4"/>
+    <rect x="23" y="-21" width="10" height="13" rx="1.5" fill="#ffd08c"/>
+  </g>
+</svg>

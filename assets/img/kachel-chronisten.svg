@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <!-- Eigene Grafik © Nachtsilber Interactive. Motiv: Die Nebelkrone über den Tiefen Archiven -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b0a0d"/>
+      <stop offset="1" stop-color="#1e1a1f"/>
+    </linearGradient>
+    <radialGradient id="aura" cx="400" cy="150" r="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e6ddd2" stop-opacity=".30"/>
+      <stop offset=".35" stop-color="#a3332b" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#a3332b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c8c0b8" stop-opacity="0"/>
+      <stop offset="1" stop-color="#c8c0b8" stop-opacity=".2"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="400" cy="150" r="200" fill="url(#aura)"/>
+  <!-- Krone -->
+  <path fill="#0c0b0e" stroke="#d4675c" stroke-opacity=".7" stroke-width="2" d="M330 190l-10-70 40 36 40-62 40 62 40-36-10 70z"/>
+  <path fill="none" stroke="#d4675c" stroke-opacity=".7" stroke-width="2" d="M330 202h140"/>
+  <circle cx="400" cy="170" r="6" fill="#d4675c" opacity=".8"/>
+  <!-- Archiv-Regale / Pfeiler -->
+  <g fill="#1b181d">
+    <path d="M70 450V250h70v200zM660 450V250h70v200z"/>
+    <path d="M60 250l45-30 45 30zM650 250l45-30 45 30z"/>
+    <path d="M190 450V300h50v150zM560 450V300h50v150z"/>
+  </g>
+  <rect y="280" width="800" height="170" fill="url(#mist)"/>
+  <!-- Treppe -->
+  <path fill="#0a090c" d="M220 450l40-30h280l40 30zM270 420l30-22h200l30 22zM310 398l24-18h132l24 18z"/>
+  <path fill="#09080b" d="M0 450V430h800v20z"/>
+</svg>

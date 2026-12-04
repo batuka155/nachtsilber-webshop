@@ -1,6 +1,6 @@
 # Konzept – Aufgabe 0 (Vorbereitung)
 
-> Status: **Vorschlag, wartet auf Freigabe.** Alle Namen sind frei erfunden. Eine Markenrecherche (EUIPO eSearch, TMview, Madrid Monitor) wurde **noch nicht** durchgeführt. Sie ist Teil von Aufgabe 3 und wird vom Projektinhaber selbst gemacht.
+> Status: **Freigegeben am 2026-12-04** mit einer Änderung: Akzentfarbe gedämpftes Rot statt Bronze-Gold. Alle Namen sind frei erfunden. Eine Markenrecherche (EUIPO eSearch, TMview, Madrid Monitor) wurde **noch nicht** durchgeführt. Sie ist Teil von Aufgabe 3 und wird vom Projektinhaber selbst gemacht.
 
 ---
 
@@ -97,14 +97,15 @@ Konsolen bleiben bewusst außen vor, weil der Webshop nur direkt herunterladbare
 
 ## 4. Gestaltungsrichtung (Vorschau für Phase 2)
 
-- **Farben:** fast schwarzer Hintergrund `#0d0d0f`, Text `#e8e4dc` (gebrochenes Weiß), Akzent Bronze-Gold `#c9a25a`. Der Kontrast wird in Phase 3 geprüft.
+- **Farben:** Akzent **gedämpftes Rot**. Die Kontraste sind nach WCAG berechnet:
+
+| Rolle | Farbe | Kontrast |
+|---|---|---|
+| Hintergrund | `#0d0d0f`, Flächen `#16151a` | – |
+| Fließtext | `#e8e4dc` | 15,3:1 |
+| Gedämpfter Text | `#a9a39a` | 7,8:1 |
+| Akzent für Text und Links | `#d4675c` | 5,5:1 |
+| Button-Fläche (Text `#f3eee6`) | `#8f2a24`, Hover `#a3332b` | 7,2:1 / 5,9:1 |
+| Rahmen und Deko (UI, mind. 3:1) | `#b0443a` | 3,5:1 |
 - **Schriften (Open Font License, lokal):** *Cormorant Garamond* für Überschriften, *Source Sans 3* für Fließtext
 - **Bildsprache:** Eigene SVG-Grafiken mit Nebel, Ruinen-Silhouetten und Laternenlicht als Lichtkegel per CSS-Verlauf
-
----
-
-## 5. Offene Fragen an den Projektinhaber
-
-1. Passen Firmenname **Nachtsilber Interactive GmbH** und Spieltitel **VELMARATH – Chronik der Nebelkrone**?
-2. Ist das Geschäftsmodell (Einmalkauf, 3 Editionen, 2 DLCs) so in Ordnung?
-3. Gefällt die Akzentfarbe Bronze-Gold, oder lieber gedämpftes Rot?

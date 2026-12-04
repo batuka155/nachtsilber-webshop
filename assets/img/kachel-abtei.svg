@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <!-- Eigene Grafik © Nachtsilber Interactive. Motiv: Die versunkene Abtei mit Spiegelung im Wasser -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b0a0d"/>
+      <stop offset="1" stop-color="#231e24"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a171c"/>
+      <stop offset="1" stop-color="#0b0a0d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="400" cy="230" r="160" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d4675c" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#d4675c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#sky)"/>
+  <rect width="800" height="450" fill="url(#glow)"/>
+  <g id="abbey">
+    <path fill="#121014" fill-rule="evenodd" d="M240 300V180l40-30v-50l20-40 20 40v50l40 30h80l40-30v-50l20-40 20 40v50l40 30v120z
+      M290 300v-60a20 20 0 0 1 40 0v60zM380 300v-80a20 20 0 0 1 40 0v80zM470 300v-60a20 20 0 0 1 40 0v60z
+      M392 180a8 8 0 0 1 16 0v14h-16z"/>
+    <path fill="#f0b080" opacity=".55" d="M380 300v-80a20 20 0 0 1 40 0v80z"/>
+    <path fill="#f0b080" opacity=".35" d="M392 180a8 8 0 0 1 16 0v14h-16z"/>
+  </g>
+  <rect y="300" width="800" height="150" fill="url(#water)"/>
+  <use href="#abbey" transform="matrix(1 0 0 -1 0 600)" opacity=".22"/>
+  <g stroke="#c8c0b8" stroke-opacity=".25" stroke-width="1.5">
+    <path d="M300 320h70M440 330h90M260 350h50M360 360h120M520 372h60M320 390h80"/>
+  </g>
+  <path fill="#c8c0b8" opacity=".08" d="M0 290q200-20 400 0t400 0v30q-200 20-400 0t-400 0z"/>
+</svg>

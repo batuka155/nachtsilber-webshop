@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontakt und Support | Nachtsilber Interactive</title>
+<meta name="description" content="Kontakt und Support von Nachtsilber Interactive: Fragen zu Bestellungen, Technik und Presse.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0d0f">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/cormorant-garamond/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Nachtsilber Interactive – zur Startseite"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><circle cx="32" cy="9" r="4"/><path d="M23 19l4-6h10l4 6z"/><rect x="21" y="19" width="22" height="28" rx="2"/><path d="M18 47h28l-4 6H22z"/></g><path fill="#f3e2c8" d="M32 25c6 7 5 14 0 17-5-3-6-10 0-17z"/></svg><span>Nachtsilber</span></a>
+    <nav id="hauptnavigation" class="main-nav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="spiel.html">Spiel</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="ueber-uns.html">Über uns</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="kontakt.html" aria-current="page">Support</a></li>
+      </ul>
+    </nav>
+    <a class="cart-link" href="warenkorb.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-label">Warenkorb</span> <span class="cart-count" data-cart-count>0</span><span class="visually-hidden"> Artikel</span></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="hauptnavigation"><span class="nav-toggle-bars" aria-hidden="true"></span>Menü</button>
+  </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+<div class="page-hero">
+  <div class="wrap">
+    <p class="ornament">Support</p>
+    <h1>Kontakt und Support</h1>
+    <p>Fragen zu Bestellung, Technik oder Presse? Schreiben Sie uns.</p>
+  </div>
+</div>
+<section class="section" aria-label="Kontakt">
+  <div class="wrap checkout-grid">
+    <div>
+      <h2 id="form-title">Kontaktformular</h2>
+      <p class="demo-note">Demo: Das Formular wird geprüft, aber nicht versendet.</p>
+      <div id="contact-status" class="form-status" aria-live="polite"></div>
+      <form id="contact-form" class="form" data-validate="contact" aria-labelledby="form-title" novalidate>
+        <div class="error-summary" role="alert" hidden></div>
+        <p class="hint">Pflichtfelder sind mit * gekennzeichnet.</p>
+        <div class="field">
+          <label for="ct-name">Name<span class="required-mark" aria-hidden="true">*</span></label>
+          <input id="ct-name" name="name" type="text" autocomplete="name" required aria-describedby="ct-name-error">
+          <p class="field-error" id="ct-name-error"></p>
+        </div>
+        <div class="field">
+          <label for="ct-email">E-Mail-Adresse<span class="required-mark" aria-hidden="true">*</span></label>
+          <input id="ct-email" name="email" type="email" autocomplete="email" required aria-describedby="ct-email-error">
+          <p class="field-error" id="ct-email-error"></p>
+        </div>
+        <div class="field">
+          <label for="ct-thema">Thema<span class="required-mark" aria-hidden="true">*</span></label>
+          <select id="ct-thema" name="thema" required aria-describedby="ct-thema-error">
+            <option value="">Bitte wählen</option>
+            <option>Bestellung und Lizenzschlüssel</option>
+            <option>Technische Probleme</option>
+            <option>Barrierefreiheit</option>
+            <option>Presse</option>
+            <option>Sonstiges</option>
+          </select>
+          <p class="field-error" id="ct-thema-error"></p>
+        </div>
+        <div class="field">
+          <label for="ct-nachricht">Nachricht<span class="required-mark" aria-hidden="true">*</span></label>
+          <p class="hint" id="ct-nachricht-hint">Mindestens 20 Zeichen.</p>
+          <textarea id="ct-nachricht" name="nachricht" required minlength="20" aria-describedby="ct-nachricht-hint ct-nachricht-error"></textarea>
+          <p class="field-error" id="ct-nachricht-error"></p>
+        </div>
+        <!-- TODO RECHTLICH: Datenschutzhinweis zum Kontaktformular mit Link zur Datenschutzerklärung -->
+<div class="legal-todo" role="note"><strong>[[RECHTLICH AUSFÜLLEN: Datenschutzhinweis zum Kontaktformular mit Link zur Datenschutzerklärung]]</strong></div>
+        <div><button type="submit" class="btn">Nachricht senden (Demo)</button></div>
+      </form>
+    </div>
+    <aside class="summary-box" aria-labelledby="direkt-title">
+      <h2 id="direkt-title">Direkter Kontakt</h2>
+      <dl class="tile-meta">
+        <dt>Support</dt><dd><a href="mailto:support@nachtsilber.example">support@nachtsilber.example</a></dd>
+        <dt>Presse</dt><dd><a href="mailto:presse@nachtsilber.example">presse@nachtsilber.example</a></dd>
+        <dt>Zeiten</dt><dd>Montag bis Freitag, 10 bis 16 Uhr</dd>
+      </dl>
+      <h3>Anschrift</h3>
+      <!-- TODO RECHTLICH: Firmenanschrift und Telefonnummer (identisch mit dem Impressum) -->
+<div class="legal-todo" role="note"><strong>[[RECHTLICH AUSFÜLLEN: Firmenanschrift und Telefonnummer (identisch mit dem Impressum)]]</strong></div>
+      <p>Rechtliche Angaben finden Sie im <a href="impressum.html">Impressum</a>.</p>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-brand"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><circle cx="32" cy="9" r="4"/><path d="M23 19l4-6h10l4 6z"/><rect x="21" y="19" width="22" height="28" rx="2"/><path d="M18 47h28l-4 6H22z"/></g><path fill="#f3e2c8" d="M32 25c6 7 5 14 0 17-5-3-6-10 0-17z"/></svg><span>Nachtsilber Interactive</span></p>
+    <nav class="footer-nav" aria-label="Rechtliches und Service">
+      <ul>
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+        <li><a href="barrierefreiheit.html">Barrierefreiheit</a></li>
+        <li><a href="lizenz.html">Lizenz</a></li>
+        <li><a href="medien.html">Medien und Lizenzen</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+        <li><button type="button" class="link-button" data-open-consent>Cookie-Einstellungen</button></li>
+      </ul>
+    </nav>
+    <p class="footer-note">© 2026 Nachtsilber Interactive GmbH, Wien. Übungsprojekt: Käufe, Zahlungen, Formulare und Analyse sind nur simuliert.</p>
+  </div>
+</footer>
+
+<section id="consent" class="consent" aria-labelledby="consent-title" hidden>
+  <div class="wrap consent-inner">
+    <h2 id="consent-title">Cookies und lokale Speicherung</h2>
+    <!-- TODO RECHTLICH: Cookie-Banner-Text (Zweck, Rechtsgrundlage, Widerruf, Link zur Datenschutzerklärung) -->
+    <div class="legal-todo" role="note"><strong>[[RECHTLICH AUSFÜLLEN: Cookie-Banner-Text – Zweck der Speicherung, Rechtsgrundlage, Hinweis auf Widerruf, Link zur Datenschutzerklärung]]</strong></div>
+    <fieldset>
+      <legend>Kategorien</legend>
+      <div class="check"><input type="checkbox" id="consent-necessary" checked disabled><label for="consent-necessary">Notwendig (Warenkorb, Einstellungen) – immer aktiv</label></div>
+      <div class="check"><input type="checkbox" id="consent-analytics"><label for="consent-analytics">Analyse (Attrappe, nur lokal im Browser)</label></div>
+    </fieldset>
+    <div class="consent-actions">
+      <button type="button" class="btn btn-small" data-consent="all">Alle akzeptieren</button>
+      <button type="button" class="btn btn-small" data-consent="necessary">Nur notwendige</button>
+      <button type="button" class="btn btn-small btn-ghost" data-consent="save">Auswahl speichern</button>
+    </div>
+  </div>
+</section>
+
+<div id="live-region" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

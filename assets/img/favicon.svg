@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Eigene Grafik © Nachtsilber Interactive. Laternen-Symbol -->
+  <rect width="64" height="64" rx="10" fill="#0d0d0f"/>
+  <g fill="none" stroke="#d4675c" stroke-width="3" stroke-linejoin="round">
+    <circle cx="32" cy="9" r="4"/>
+    <path d="M23 19l4-6h10l4 6z"/>
+    <rect x="21" y="19" width="22" height="28" rx="2"/>
+    <path d="M18 47h28l-4 6H22z"/>
+  </g>
+  <path fill="#f3e2c8" d="M32 25c6 7 5 14 0 17-5-3-6-10 0-17z"/>
+</svg>

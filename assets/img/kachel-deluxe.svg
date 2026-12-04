@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <!-- Eigene Grafik © Nachtsilber Interactive. Motiv: Glockenwald mit hängender Glocke -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c0b0e"/>
+      <stop offset="1" stop-color="#201b1f"/>
+    </linearGradient>
+    <radialGradient id="light" cx="400" cy="210" r="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#c0463a" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#c0463a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c8c0b8" stop-opacity="0"/>
+      <stop offset="1" stop-color="#c8c0b8" stop-opacity=".2"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#light)"/>
+  <!-- ferne Stämme -->
+  <g fill="#1d1a1f">
+    <path d="M60 450V0h14v450zM150 450V0h10v450zM250 450V0h12v450zM540 450V0h12v450zM630 450V0h10v450zM720 450V0h16v450z"/>
+  </g>
+  <rect y="260" width="800" height="190" fill="url(#mist)"/>
+  <!-- nahe Stämme mit Ästen -->
+  <g fill="#0b0a0d">
+    <path d="M0 450V0h40v450z"/>
+    <path d="M760 450V0h40v450z"/>
+    <path d="M300 0h28v450h-28z"/>
+    <path d="M472 0h26v450h-26z"/>
+    <path d="M314 90q60 10 86 40l-4 6q-30-26-82-34z"/>
+    <path d="M486 70q-50 20-70 60l6 4q22-36 64-52z"/>
+  </g>
+  <!-- Glocke -->
+  <path stroke="#0b0a0d" stroke-width="3" d="M400 128v34"/>
+  <path fill="#0b0a0d" d="M372 230q0-60 28-68 28 8 28 68l10 10h-76z"/>
+  <circle cx="400" cy="246" r="7" fill="#0b0a0d"/>
+  <path fill="none" stroke="#d4675c" stroke-opacity=".55" stroke-width="2" d="M346 214q-16 30 0 58M326 200q-26 46 0 88M454 214q16 30 0 58M474 200q26 46 0 88"/>
+  <path fill="#09080b" d="M0 450V400q200-24 400-6t400-8V450z"/>
+</svg>
