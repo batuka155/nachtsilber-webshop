@@ -3,7 +3,7 @@
 Zuerst ANLEITUNG.md lesen, dann diese Datei.
 
 **Stand:** 2026-12-04
-**Aktuelle Phase:** 4 – Medien und Urheberrecht. **Abgeschlossen.** Als Nächstes kommt Phase 5.
+**Aktuelle Phase:** 5 – Marke. **Abgeschlossen.** Als Nächstes kommt Phase 6.
 
 ## Erledigt
 - [x] Phase 1: KONZEPT.md (am 2026-12-04 freigegeben, Akzentfarbe gedämpftes Rot)
@@ -11,20 +11,17 @@ Zuerst ANLEITUNG.md lesen, dann diese Datei.
 - [x] Phase 3: WCAG 2.2 AA geprüft und Fehler behoben, siehe A11Y-BERICHT.md. Die Prüfskripte liegen in `tools/a11y/` (`npm install`, dann `npm run pruefen`). **Nach jeder Änderung an Seiten erneut ausführen.**
 - [x] Phase 4: Eigener Trailer (Video und Ton) mit WebVTT-Untertiteln, Bildbeschreibung und Textfassung; Platzhalter für Foto (ueber-uns.html) und Hörprobe (shop.html); Medientabelle in medien.html mit Abschnitt „So stellen wir die Verwertungsrechte sicher“
 
+- [x] Phase 5: Wortbildmarke (SVG, Schriftzug als Pfade, dunkle und helle Variante), Klangmarke (WAV, mit Web Audio erzeugt, nur auf Klick), Bewegungsmarke (SVG und CSS, nur auf Klick). Erklärung, Bedeutung und Nizza-Klassen 9/41/42 in ueber-uns.html#marken; die Markenrecherche bleibt TODO RECHTLICH.
+
 ## Offen
-- [ ] Phase 5 – Marke (Wortbildmarke, Klangmarke mit Web Audio, Bewegungsmarke; Abschnitt „Unsere Marken“ in ueber-uns.html hat Platzhalter)
 - [ ] Phase 6 – README.md, Abschluss
 - [ ] Rechtstexte: schreibt der Projektinhaber, siehe RECHTLICHES-TODO.md (47 Stellen)
 - [ ] Medien von Wikimedia Commons: wählt der Projektinhaber aus. 2 Stellen mit `<!-- TODO URHEBERRECHT -->`: Foto in ueber-uns.html, Hörprobe in shop.html; dazu die Zeilen „Foto“ und „Hörprobe“ in medien.html.
 
 ## Nächster Schritt
-Phase 5: Marke.
-- Wortbildmarke: Logo mit Laternen-Symbol und Schriftzug „Nachtsilber“ als SVG. Den Schriftzug als Pfade ausführen, damit er nicht von der Schrift abhängt.
-- Klangmarke: kurzer Jingle mit Web Audio, abspielbar **nur auf Klick**. Das Trailer-Ende hat schon ein Glockenspiel aus drei Tönen (E5–C5–A5), das dazu passen sollte.
-- Bewegungsmarke: animiert aufflammende Laterne (CSS/SVG), mit `prefers-reduced-motion` und Pause-Möglichkeit
-- In ueber-uns.html `#marken` die Platzhalter ersetzen: Erklärung und Bedeutung jeder Marke, Nizza-Klassen-Vorschlag (9, 41, 42)
-- medien.html: Zeile „Klangmarke“ ausfüllen
-- Danach `tools/a11y` erneut laufen lassen
+Phase 6: Abschluss.
+- README.md mit Projektbeschreibung, Anleitung für GitHub Pages, Link zur Website (https://batuka155.github.io/nachtsilber-webshop/) und Überblick über die Werkzeuge in `tools/`
+- Alles committen, PROJEKT-STATUS.md aktualisieren
 
 Hinweis: Node.js ist installiert (v26). In älteren Shell-Sitzungen ist der PATH eventuell noch nicht aktualisiert.
 
@@ -32,6 +29,8 @@ Hinweis: Node.js ist installiert (v26). In älteren Shell-Sitzungen ist der PATH
 - Alle Seiten liegen im Root: index, spiel, shop, warenkorb, kasse, ueber-uns, news, lizenz, kontakt, impressum, datenschutz, barrierefreiheit, medien (.html)
 - Die Startseite hat einen Pause-Schalter für die Nebel-Animation (`[data-motion-toggle]`, WCAG 2.2.2).
 - Trailer: `assets/video/` (WebM VP9/Opus, Standbild, 2 WebVTT-Dateien). Erzeugt mit `tools/trailer/`: `trailer.html` zeichnet die Szenen auf ein Canvas und synthetisiert den Ton. `node record.mjs` nimmt das Video in Headless-Chrome auf und trägt die Dauer nach (`fix-duration.mjs`). `node record.mjs frames` erzeugt nur Vorschaubilder, `node verify.mjs` prüft Dauer, Ton und Bild. Die Skripte nutzen die `node_modules` aus `tools/a11y`. **Wenn sich Szenen-Zeiten ändern, die VTT-Dateien und die Textfassung in spiel.html anpassen.**
+- Marken: `assets/img/marke/` (wortbildmarke.svg, wortbildmarke-hell.svg, bewegungsmarke.svg) und `assets/audio/klangmarke-nachtsilber.wav`. Erzeugt mit `tools/marke/`: `npm install`, dann `node build-marke.mjs` (SVGs; setzt außerdem die Inline-Bewegungsmarke in ueber-uns.html zwischen `<!-- MARKE:BEWEGUNG START/ENDE -->` ein) und `node build-klang.mjs` (WAV aus `klang.html`, braucht `tools/a11y/node_modules`). Die Animations-CSS steht doppelt, in `style.css` und in `tools/marke/bewegungsmarke.css`; beide synchron halten.
+- Abspiel-Buttons: `[data-play-audio="…"]` (Klang) und `[data-play-motion]` (Bewegungsmarke) in main.js, `initBrand()`
 - Bei `prefers-reduced-motion` sind Übergänge und Animationen ganz aus (`transition: none`), nicht nur verkürzt.
 - `.nojekyll`: GitHub Pages liefert die Dateien unverändert aus, ohne Jekyll.
 - **Header, Footer und Cookie-Banner sind in jeder HTML-Datei dupliziert.** Es gibt keinen Build-Schritt. Änderungen daran müssen in **allen 13 Dateien** gleich gemacht werden, z. B. per Suchen und Ersetzen.

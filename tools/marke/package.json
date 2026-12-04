@@ -1,0 +1,1 @@
+{"name":"nachtsilber-marke","private":true,"type":"module","description":"Erzeugt die Markendateien (Wortbildmarke, Bewegungsmarke, Klangmarke). Nicht Teil der Website.","dependencies":{"@fontsource/cormorant-garamond":"^5.3.0","opentype.js":"^2.0.0"}}

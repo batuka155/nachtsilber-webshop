@@ -12,7 +12,7 @@ import { PNG } from "pngjs";
 
 const ROOT = path.resolve(__dir, "..", ".."), PORT = 8126;
 const OUT = process.argv[2] || path.join(__dir, "results-kontrast.json");
-const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".jpg": "image/jpeg", ".vtt": "text/vtt; charset=utf-8", ".webm": "video/webm" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".wav": "audio/wav", ".jpg": "image/jpeg", ".vtt": "text/vtt; charset=utf-8", ".webm": "video/webm" };
 const server = http.createServer((req, res) => {
   const p = decodeURIComponent(new URL(req.url, "http://x").pathname).replace(/^\/+/, "") || "index.html";
   const f = path.join(ROOT, p);

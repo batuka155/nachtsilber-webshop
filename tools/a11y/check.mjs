@@ -15,7 +15,7 @@ const ROOT = path.resolve(__dir, "..", "..");
 const OUT = process.argv[2] || path.join(__dir, "results-axe.json");
 const PORT = 8124;
 const AXE = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
-const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8", ".vtt": "text/vtt; charset=utf-8", ".webm": "video/webm", ".mp4": "video/mp4", ".png": "image/png", ".jpg": "image/jpeg" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".wav": "audio/wav", ".txt": "text/plain; charset=utf-8", ".vtt": "text/vtt; charset=utf-8", ".webm": "video/webm", ".mp4": "video/mp4", ".png": "image/png", ".jpg": "image/jpeg" };
 
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, "http://x").pathname).replace(/^\/+/, "") || "index.html";
@@ -185,8 +185,26 @@ const motion = await mp.evaluate(() => {
 });
 await mp.close();
 console.log("Pause-Schalter:", JSON.stringify(motion));
+
+// Marken: Klangmarke und Bewegungsmarke starten nur auf Klick
+const { page: bp, errors: bErr } = await newPage({ reduced: false, storage: { "ns-consent": CONSENT } });
+await bp.goto(`http://localhost:${PORT}/ueber-uns.html`, { waitUntil: "networkidle0" });
+const brand = await bp.evaluate(async () => {
+  const mark = document.querySelector("[data-motion-mark]");
+  const before = { playing: mark.classList.contains("is-playing"), anims: mark.getAnimations({ subtree: true }).length };
+  document.querySelector("[data-play-motion]").click();
+  await new Promise(r => setTimeout(r, 100));
+  const after = { playing: mark.classList.contains("is-playing"), anims: mark.getAnimations({ subtree: true }).length };
+  const autoplayMedia = [...document.querySelectorAll("audio[autoplay], video[autoplay]")].length;
+  document.querySelector("[data-play-audio]").click();
+  await new Promise(r => setTimeout(r, 400));
+  return { before, after, autoplayMedia, live: document.getElementById("live-region").textContent };
+});
+await bp.close();
+brand.errors = bErr;
+console.log("Marken:", JSON.stringify(brand));
 console.log("Per Tab erreichte Elemente (vor + zurück, Summe über Szenarien):", focusStats.reduce((a, b) => a + b, 0), "Minimum je Szenario:", Math.min(...focusStats));
 
-fs.writeFileSync(OUT, JSON.stringify({ date: new Date().toISOString(), results, reflow, spacing, motion, focusStats }, null, 2));
+fs.writeFileSync(OUT, JSON.stringify({ date: new Date().toISOString(), results, reflow, spacing, motion, brand, focusStats }, null, 2));
 await browser.close();
 server.close();

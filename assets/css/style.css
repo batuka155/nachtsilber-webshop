@@ -846,6 +846,50 @@ fieldset legend { padding: 0 .4rem; }
   margin-bottom: 2rem;
 }
 
+/* ---------- Marken (ueber-uns.html) ---------- */
+.brand-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--line-soft);
+}
+@media (max-width: 860px) { .brand-block { grid-template-columns: minmax(0, 1fr); } }
+.brand-visual {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  padding: 2rem;
+  background: #0a0a0c;
+  border: 1px solid var(--line-soft);
+}
+.brand-visual > img, .bewegungsmarke, .bewegungsmarke svg { width: 100%; height: auto; }
+.brand-visual .btn svg { width: 1rem; height: 1rem; }
+.brand-sound { min-height: 12rem; align-content: center; justify-items: center; text-align: center; }
+.brand-text h3 { margin-bottom: .5em; }
+.motion-off-note { display: none; margin: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .motion-off-note { display: block; }
+  [data-play-motion] { display: none; }
+}
+
+/* Bewegungsmarke – Animation synchron mit tools/marke/bewegungsmarke.css */
+.bewegungsmarke .bm-line { stroke-dasharray: 120; stroke-dashoffset: 0; }
+.bewegungsmarke .bm-flame { transform-box: fill-box; transform-origin: 50% 100%; }
+.bewegungsmarke .bm-glow { transform-box: fill-box; transform-origin: 50% 50%; opacity: .55; }
+.bewegungsmarke.is-playing .bm-line { animation: bm-draw .7s ease-out both; }
+.bewegungsmarke.is-playing .bm-flame { animation: bm-ignite .7s .5s cubic-bezier(.2,.8,.3,1.4) both, bm-flicker 1.4s 1.2s ease-in-out 1; }
+.bewegungsmarke.is-playing .bm-glow { animation: bm-glow 1s .8s ease-out both; }
+.bewegungsmarke.is-playing .bm-word { animation: bm-reveal 1s 1.1s cubic-bezier(.2,.7,.2,1) both; }
+.bewegungsmarke.is-playing .bm-sub { animation: bm-fade .8s 1.8s ease-out both; }
+@keyframes bm-draw { from { stroke-dashoffset: 120; } to { stroke-dashoffset: 0; } }
+@keyframes bm-ignite { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes bm-flicker { 0%, 100% { transform: scale(1); } 30% { transform: scale(.92, 1.06); } 60% { transform: scale(1.04, .95); } }
+@keyframes bm-glow { from { opacity: 0; transform: scale(.3); } to { opacity: .55; transform: scale(1); } }
+@keyframes bm-reveal { from { clip-path: inset(0 100% 0 0); opacity: .2; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+@keyframes bm-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
 /* ---------- Rechtliche Platzhalter (gelber Kasten) ---------- */
 .legal-todo {
   margin: 1rem 0 1.5rem;

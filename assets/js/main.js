@@ -105,6 +105,31 @@
     });
   }
 
+  /* ---------- Marken: Klangmarke und Bewegungsmarke nur auf Klick ---------- */
+  function initBrand() {
+    var current = null;
+    $all("[data-play-audio]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (current) { current.pause(); current.currentTime = 0; }
+        current = new Audio(btn.getAttribute("data-play-audio"));
+        current.play().then(function () {
+          announce("Klangmarke wird abgespielt.");
+        }).catch(function () {
+          announce("Die Klangmarke konnte nicht abgespielt werden.");
+        });
+      });
+    });
+    $all("[data-play-motion]").forEach(function (btn) {
+      var mark = btn.parentElement.querySelector("[data-motion-mark]");
+      if (!mark) return;
+      btn.addEventListener("click", function () {
+        mark.classList.remove("is-playing");
+        void mark.getBoundingClientRect(); // Neustart der Animation erzwingen
+        mark.classList.add("is-playing");
+      });
+    });
+  }
+
   /* ---------- Analytics-Attrappe ----------
      Speichert Ereignisse nur lokal im Browser und nur mit Einwilligung.
      Es gibt keine Übertragung an Dritte.                                  */
@@ -467,6 +492,7 @@
     initNav();
     initReveal();
     initMotionToggle();
+    initBrand();
     initConsent();
     updateCartCount();
     initAddToCart();
