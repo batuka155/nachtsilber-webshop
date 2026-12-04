@@ -3,7 +3,7 @@
 Zuerst ANLEITUNG.md lesen, dann diese Datei.
 
 **Stand:** 2026-12-04
-**Aktuelle Phase:** 5 – Marke. **Abgeschlossen.** Als Nächstes kommt Phase 6.
+**Aktuelle Phase:** 6 – Abschluss. **Alle Phasen abgeschlossen.** Offen sind nur noch die Aufgaben des Projektinhabers (siehe „Offen“).
 
 ## Erledigt
 - [x] Phase 1: KONZEPT.md (am 2026-12-04 freigegeben, Akzentfarbe gedämpftes Rot)
@@ -13,15 +13,19 @@ Zuerst ANLEITUNG.md lesen, dann diese Datei.
 
 - [x] Phase 5: Wortbildmarke (SVG, Schriftzug als Pfade, dunkle und helle Variante), Klangmarke (WAV, mit Web Audio erzeugt, nur auf Klick), Bewegungsmarke (SVG und CSS, nur auf Klick). Erklärung, Bedeutung und Nizza-Klassen 9/41/42 in ueber-uns.html#marken; die Markenrecherche bleibt TODO RECHTLICH.
 
-## Offen
-- [ ] Phase 6 – README.md, Abschluss
+- [x] Phase 6: README.md (Projektbeschreibung, Anleitung für GitHub Pages, Link, Werkzeuge)
+
+## Offen (Projektinhaber)
 - [ ] Rechtstexte: schreibt der Projektinhaber, siehe RECHTLICHES-TODO.md (47 Stellen)
 - [ ] Medien von Wikimedia Commons: wählt der Projektinhaber aus. 2 Stellen mit `<!-- TODO URHEBERRECHT -->`: Foto in ueber-uns.html, Hörprobe in shop.html; dazu die Zeilen „Foto“ und „Hörprobe“ in medien.html.
 
 ## Nächster Schritt
-Phase 6: Abschluss.
-- README.md mit Projektbeschreibung, Anleitung für GitHub Pages, Link zur Website (https://batuka155.github.io/nachtsilber-webshop/) und Überblick über die Werkzeuge in `tools/`
-- Alles committen, PROJEKT-STATUS.md aktualisieren
+Kein Programmierschritt mehr offen. Sobald der Projektinhaber Rechtstexte oder Commons-Medien liefert:
+1. Die gelben Kästen bzw. Platzhalter ersetzen. Der Cookie-Banner-Text steht in allen 13 Dateien.
+2. Den passenden Eintrag in RECHTLICHES-TODO.md abhaken bzw. die Zeile in medien.html ausfüllen.
+3. `tools/a11y`: `npm run pruefen` ausführen (Kontrast der neuen Texte, alt-Texte, Audio ohne Autoplay).
+4. Committen und pushen. GitHub Pages aktualisiert sich automatisch.
+- Vor der Abgabe empfohlen: kurzer Test mit einem Screenreader (z. B. NVDA) und mit WAVE im Browser
 
 Hinweis: Node.js ist installiert (v26). In älteren Shell-Sitzungen ist der PATH eventuell noch nicht aktualisiert.
 
