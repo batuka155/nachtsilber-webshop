@@ -1,0 +1,16 @@
+{
+  "name": "nachtsilber-a11y-pruefung",
+  "private": true,
+  "description": "Barrierefreiheitsprüfung der Website (axe-core, Kontrast, Fokus, Reflow). Nicht Teil der Website.",
+  "type": "module",
+  "scripts": {
+    "axe": "node check.mjs",
+    "kontrast": "node contrast.mjs",
+    "pruefen": "node check.mjs && node contrast.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "pngjs": "^7.0.0",
+    "puppeteer-core": "26.0.0"
+  }
+}

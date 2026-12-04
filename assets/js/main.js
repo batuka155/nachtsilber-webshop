@@ -94,6 +94,17 @@
     items.forEach(function (el) { io.observe(el); });
   }
 
+  /* ---------- Animation anhalten (WCAG 2.2.2) ---------- */
+  function initMotionToggle() {
+    $all("[data-motion-toggle]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var paused = btn.getAttribute("aria-pressed") !== "true";
+        btn.setAttribute("aria-pressed", String(paused));
+        document.documentElement.classList.toggle("motion-paused", paused);
+      });
+    });
+  }
+
   /* ---------- Analytics-Attrappe ----------
      Speichert Ereignisse nur lokal im Browser und nur mit Einwilligung.
      Es gibt keine Übertragung an Dritte.                                  */
@@ -455,6 +466,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     initNav();
     initReveal();
+    initMotionToggle();
     initConsent();
     updateCartCount();
     initAddToCart();

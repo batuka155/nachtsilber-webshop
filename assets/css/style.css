@@ -121,6 +121,7 @@ body {
   line-height: 1.65;
   background: var(--bg);
   padding-bottom: var(--banner-h);
+  overflow-wrap: break-word;
 }
 
 main { flex: 1; }
@@ -132,6 +133,8 @@ h1, h2, h3, h4 {
   color: var(--text-strong);
   letter-spacing: .01em;
   margin: 0 0 .6em;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); }
 h2 { font-size: clamp(1.9rem, 3.5vw, 2.6rem); }
@@ -386,6 +389,8 @@ img, svg { max-width: 100%; height: auto; display: block; }
   height: 78%;
   z-index: -2;
   background: url("../img/hero-ruinen.svg") center bottom / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%);
+  mask-image: linear-gradient(to bottom, transparent, #000 35%);
 }
 .hero::before,
 .hero::after {
@@ -403,7 +408,7 @@ img, svg { max-width: 100%; height: auto; display: block; }
   animation: fog-drift 38s ease-in-out infinite alternate;
 }
 .hero::after {
-  bottom: -5%; height: 35%;
+  bottom: 0; height: 35%;
   background:
     radial-gradient(ellipse 40% 60% at 40% 70%, rgba(190, 184, 178, .12), transparent 70%),
     radial-gradient(ellipse 30% 50% at 85% 60%, rgba(190, 184, 178, .09), transparent 70%);
@@ -416,6 +421,25 @@ img, svg { max-width: 100%; height: auto; display: block; }
 .hero-content {
   padding-block: 6rem 9rem;
 }
+.motion-toggle {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  min-height: 44px;
+  padding: .5rem 1rem;
+  background: rgba(13, 13, 15, .85);
+  color: var(--text);
+  border: 1px solid #6e6670;
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: .9rem;
+  cursor: pointer;
+}
+.motion-toggle:hover { border-color: var(--text); color: var(--text-strong); }
+.motion-toggle[aria-pressed="true"] { border-color: var(--line); }
+.motion-paused .hero::before,
+.motion-paused .hero::after { animation-play-state: paused; }
+html:not(.js) .motion-toggle { display: none; }
 .hero-content > * { max-width: 40rem; }
 .eyebrow {
   display: inline-block;
@@ -427,11 +451,14 @@ img, svg { max-width: 100%; height: auto; display: block; }
   text-transform: uppercase;
 }
 .hero h1 {
-  font-size: clamp(3.2rem, 11vw, 7.5rem);
+  font-size: clamp(2rem, 10vw, 7.5rem);
   font-weight: 500;
-  letter-spacing: .14em;
+  letter-spacing: clamp(.06em, 1vw, .14em);
   line-height: 1;
   margin-bottom: .2em;
+  max-width: none;
+  hyphens: manual;
+  overflow-wrap: normal;
   text-transform: uppercase;
   text-shadow: 0 0 40px rgba(0, 0, 0, .8);
 }
@@ -483,6 +510,8 @@ img, svg { max-width: 100%; height: auto; display: block; }
   z-index: -1;
   opacity: .55;
   background: url("../img/hero-ruinen.svg") center bottom / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 50%);
+  mask-image: linear-gradient(to bottom, transparent, #000 50%);
 }
 .page-hero h1 { margin-bottom: .3em; }
 .page-hero p { color: var(--text); font-size: 1.15rem; margin: 0; }
@@ -658,7 +687,7 @@ img, svg { max-width: 100%; height: auto; display: block; }
 .news-item p:last-child { margin-bottom: 0; }
 
 /* ---------- Tabellen ---------- */
-.table-wrap { overflow-x: auto; margin: 1.5rem 0 2rem; }
+.table-wrap { position: relative; overflow-x: auto; margin: 1.5rem 0 2rem; }
 .table-wrap:focus-visible { outline-offset: 0; }
 table {
   width: 100%;
@@ -740,8 +769,8 @@ fieldset legend { padding: 0 .4rem; }
   min-height: 24px;
 }
 .check input {
-  width: 1.35rem; height: 1.35rem;
-  margin: .15rem 0 0;
+  width: 1.5rem; height: 1.5rem;
+  margin: .1rem 0 0;
   flex-shrink: 0;
   accent-color: var(--accent-fill);
 }
@@ -799,7 +828,8 @@ fieldset legend { padding: 0 .4rem; }
 .summary-box li { display: flex; justify-content: space-between; gap: 1rem; padding: .4rem 0; border-bottom: 1px solid var(--line-soft); max-width: none; }
 .summary-total { display: flex; justify-content: space-between; font-weight: 700; color: var(--text-strong); font-size: 1.1rem; }
 .checkout-grid { display: grid; gap: 3rem; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; }
-@media (max-width: 860px) { .checkout-grid { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .checkout-grid { grid-template-columns: minmax(0, 1fr); } }
+.tile-meta dd { overflow-wrap: anywhere; }
 .license-key {
   font-family: Consolas, "Courier New", monospace;
   letter-spacing: .08em;
@@ -916,6 +946,7 @@ fieldset legend { padding: 0 .4rem; }
   }
   .js .reveal { opacity: 1; transform: none; }
   .tile:hover, .tile:hover .tile-media img { transform: none; }
+  .motion-toggle { display: none; }
 }
 
 /* ---------- Druck ---------- */
