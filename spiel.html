@@ -78,13 +78,29 @@
       <p class="ornament">Trailer</p>
       <h2 id="trailer-title">Ein Blick in den Nebel</h2>
     </div>
-    <!-- TODO URHEBERRECHT: Trailer – eigenes Video/Animation oder lizenziertes Video (z. B. Wikimedia Commons) mit WebVTT-Untertiteln einbinden, Phase 3/4 -->
-    <figure class="reveal">
-      <div class="media-placeholder">
-        <p><strong>Platzhalter für den Trailer</strong><br>Wird in Phase 4 mit Untertiteln eingebunden. Kein automatisches Abspielen.</p>
-      </div>
-      <figcaption>Trailer zu VELMARATH – Chronik der Nebelkrone (folgt).</figcaption>
+    <!-- Eigenes Werk: Canvas-Animation aus eigenen SVG-Grafiken, Ton mit der Web Audio API erzeugt (tools/trailer/). Kein Autoplay. -->
+    <figure class="trailer reveal">
+      <video controls preload="metadata" playsinline width="1280" height="720"
+             poster="assets/video/velmarath-trailer-standbild.jpg"
+             aria-describedby="trailer-hinweis">
+        <source src="assets/video/velmarath-trailer.webm" type="video/webm">
+        <track kind="captions" src="assets/video/velmarath-trailer.de.vtt" srclang="de" label="Deutsch (Untertitel)" default>
+        <track kind="descriptions" src="assets/video/velmarath-trailer-beschreibung.de.vtt" srclang="de" label="Deutsch (Bildbeschreibung)">
+        <p>Ihr Browser kann dieses Video nicht abspielen. <a href="assets/video/velmarath-trailer.webm">Video herunterladen (WebM, 5,8 MB)</a></p>
+      </video>
+      <figcaption id="trailer-hinweis">Trailer, 27 Sekunden, mit Musik und Klängen, ohne Sprache. Der Trailer ist eine Videofassung der Textfassung unten und enthält keine zusätzlichen Informationen. Untertitel für Musik und Geräusche sind eingeschaltet.</figcaption>
     </figure>
+
+    <div class="transcript reveal">
+      <h3 id="textfassung">Textfassung des Trailers</h3>
+      <ol>
+        <li><strong>0:00</strong> – Dunkelheit mit treibendem Nebel und schwachem rotem Schimmer. Tiefes Brummen, leiser Wind. Text: „Vor hundert Jahren setzte König Aldric die Nebelkrone auf.“</li>
+        <li><strong>0:06</strong> – Eine Glocke schlägt. Silhouetten zerfallener Türme und Säulengänge im Nebel. Unten trägt eine kleine Gestalt eine leuchtende Laterne. Text: „Der Nebel kam. Und er blieb.“</li>
+        <li><strong>0:12</strong> – Eine zweite, tiefere Glocke. Ein Tor in einer dunklen Mauer, aus dem helles Licht über Stufen fällt. Eine Gestalt steht im Gegenlicht, Glutfunken steigen auf. Text: „Du trägst das letzte Licht.“</li>
+        <li><strong>0:18</strong> – Eine dritte Glocke, die Musik schwillt an. Eine rot umrandete Krone schwebt über einer Treppe. Titel: „VELMARATH – Chronik der Nebelkrone“.</li>
+        <li><strong>0:24</strong> – Helles Glockenspiel aus drei Tönen. Das Laternen-Logo leuchtet auf. Text: „Nachtsilber Interactive. Jetzt erhältlich für Windows und Linux.“</li>
+      </ol>
+    </div>
   </div>
 </section>
 

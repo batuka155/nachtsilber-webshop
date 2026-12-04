@@ -42,7 +42,7 @@ async function newPage({ width = 1280, height = 900, reduced = true, storage = {
   const errors = [];
   page.on("pageerror", e => errors.push(String(e)));
   page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
-  page.on("requestfailed", r => errors.push("Request failed: " + r.url()));
+  page.on("requestfailed", r => { if (r.failure() && r.failure().errorText === "net::ERR_ABORTED" && /\.(webm|mp4|ogg|mp3)$/.test(r.url())) return; /* Medien-Vorabrequest, normal */ errors.push("Request failed: " + r.url()); });
   page.on("request", r => { if (!r.url().startsWith(`http://localhost:${PORT}`) && !r.url().startsWith("data:")) errors.push("EXTERNE ANFRAGE: " + r.url()); });
   await page.evaluateOnNewDocument((s) => {
     if (sessionStorage.getItem("__seeded")) return;
@@ -86,7 +86,7 @@ async function focusPass(page, maxTabs, reverse) {
       const b = el.getBoundingClientRect();
       const label = (el.tagName + " " + (el.id ? "#" + el.id + " " : "") + (el.innerText || el.getAttribute("aria-label") || el.name || "")).trim().slice(0, 70);
       if (b.width === 0 && b.height === 0) return { label, sig: label + b.x + b.y, hidden: true };
-      const pts = [[b.left + 2, b.top + 2], [b.right - 2, b.top + 2], [b.left + 2, b.bottom - 2], [b.right - 2, b.bottom - 2], [b.left + b.width / 2, b.top + b.height / 2]];
+      const pts = []; for (let gx = 0; gx <= 6; gx++) for (let gy = 0; gy <= 6; gy++) pts.push([b.left + 2 + (b.width - 4) * gx / 6, b.top + 2 + (b.height - 4) * gy / 6]);
       const visible = pts.some(([x, y]) => {
         if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) return false;
         const hit = document.elementFromPoint(x, y);

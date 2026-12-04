@@ -3,31 +3,36 @@
 Zuerst ANLEITUNG.md lesen, dann diese Datei.
 
 **Stand:** 2026-12-04
-**Aktuelle Phase:** 3 – Barrierefreiheit. **Abgeschlossen.** Als Nächstes kommt Phase 4.
+**Aktuelle Phase:** 4 – Medien und Urheberrecht. **Abgeschlossen.** Als Nächstes kommt Phase 5.
 
 ## Erledigt
 - [x] Phase 1: KONZEPT.md (am 2026-12-04 freigegeben, Akzentfarbe gedämpftes Rot)
 - [x] Phase 2: 13 Seiten, Design nach Teil C, Mock-Prozesse, RECHTLICHES-TODO.md
 - [x] Phase 3: WCAG 2.2 AA geprüft und Fehler behoben, siehe A11Y-BERICHT.md. Die Prüfskripte liegen in `tools/a11y/` (`npm install`, dann `npm run pruefen`). **Nach jeder Änderung an Seiten erneut ausführen.**
+- [x] Phase 4: Eigener Trailer (Video und Ton) mit WebVTT-Untertiteln, Bildbeschreibung und Textfassung; Platzhalter für Foto (ueber-uns.html) und Hörprobe (shop.html); Medientabelle in medien.html mit Abschnitt „So stellen wir die Verwertungsrechte sicher“
 
 ## Offen
-- [ ] Phase 4 – Medien und Urheberrecht (Trailer mit WebVTT, Platzhalter für Fotos und Musik, Medientabelle vervollständigen)
 - [ ] Phase 5 – Marke (Wortbildmarke, Klangmarke mit Web Audio, Bewegungsmarke; Abschnitt „Unsere Marken“ in ueber-uns.html hat Platzhalter)
 - [ ] Phase 6 – README.md, Abschluss
 - [ ] Rechtstexte: schreibt der Projektinhaber, siehe RECHTLICHES-TODO.md (47 Stellen)
+- [ ] Medien von Wikimedia Commons: wählt der Projektinhaber aus. 2 Stellen mit `<!-- TODO URHEBERRECHT -->`: Foto in ueber-uns.html, Hörprobe in shop.html; dazu die Zeilen „Foto“ und „Hörprobe“ in medien.html.
 
 ## Nächster Schritt
-Phase 4: Medien und Urheberrecht.
-- Trailer als eigene Animation oder als Video-Platzhalter mit WebVTT-Untertiteln, ohne Autoplay (Abschnitt `#trailer` in spiel.html)
-- Platzhalter für Fotos und Musik von Wikimedia Commons mit `<!-- TODO URHEBERRECHT -->` (die Medien wählt der Projektinhaber aus)
-- Medientabelle in medien.html vervollständigen
-- Danach `tools/a11y` erneut laufen lassen und A11Y-BERICHT.md aktualisieren
+Phase 5: Marke.
+- Wortbildmarke: Logo mit Laternen-Symbol und Schriftzug „Nachtsilber“ als SVG. Den Schriftzug als Pfade ausführen, damit er nicht von der Schrift abhängt.
+- Klangmarke: kurzer Jingle mit Web Audio, abspielbar **nur auf Klick**. Das Trailer-Ende hat schon ein Glockenspiel aus drei Tönen (E5–C5–A5), das dazu passen sollte.
+- Bewegungsmarke: animiert aufflammende Laterne (CSS/SVG), mit `prefers-reduced-motion` und Pause-Möglichkeit
+- In ueber-uns.html `#marken` die Platzhalter ersetzen: Erklärung und Bedeutung jeder Marke, Nizza-Klassen-Vorschlag (9, 41, 42)
+- medien.html: Zeile „Klangmarke“ ausfüllen
+- Danach `tools/a11y` erneut laufen lassen
 
 Hinweis: Node.js ist installiert (v26). In älteren Shell-Sitzungen ist der PATH eventuell noch nicht aktualisiert.
 
 ## Aufbau der Website
 - Alle Seiten liegen im Root: index, spiel, shop, warenkorb, kasse, ueber-uns, news, lizenz, kontakt, impressum, datenschutz, barrierefreiheit, medien (.html)
 - Die Startseite hat einen Pause-Schalter für die Nebel-Animation (`[data-motion-toggle]`, WCAG 2.2.2).
+- Trailer: `assets/video/` (WebM VP9/Opus, Standbild, 2 WebVTT-Dateien). Erzeugt mit `tools/trailer/`: `trailer.html` zeichnet die Szenen auf ein Canvas und synthetisiert den Ton. `node record.mjs` nimmt das Video in Headless-Chrome auf und trägt die Dauer nach (`fix-duration.mjs`). `node record.mjs frames` erzeugt nur Vorschaubilder, `node verify.mjs` prüft Dauer, Ton und Bild. Die Skripte nutzen die `node_modules` aus `tools/a11y`. **Wenn sich Szenen-Zeiten ändern, die VTT-Dateien und die Textfassung in spiel.html anpassen.**
+- Bei `prefers-reduced-motion` sind Übergänge und Animationen ganz aus (`transition: none`), nicht nur verkürzt.
 - `.nojekyll`: GitHub Pages liefert die Dateien unverändert aus, ohne Jekyll.
 - **Header, Footer und Cookie-Banner sind in jeder HTML-Datei dupliziert.** Es gibt keinen Build-Schritt. Änderungen daran müssen in **allen 13 Dateien** gleich gemacht werden, z. B. per Suchen und Ersetzen.
 - `assets/css/style.css`: ein Stylesheet; die Design-Tokens mit Kontrastwerten stehen in `:root`

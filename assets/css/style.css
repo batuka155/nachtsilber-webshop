@@ -859,6 +859,28 @@ fieldset legend { padding: 0 .4rem; }
 }
 .legal-todo strong { color: #1a1600; }
 
+/* ---------- Trailer ---------- */
+.trailer { margin: 0 0 2.5rem; }
+.trailer video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 1px solid var(--line-soft);
+}
+.trailer video:focus,
+.trailer video:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
+.trailer figcaption, figure figcaption { color: var(--muted); font-size: .95rem; margin-top: .75rem; max-width: 70ch; }
+.transcript {
+  max-width: 50rem;
+  padding: 1.5rem 1.75rem;
+  background: var(--bg-2);
+  border-left: 2px solid var(--line);
+}
+.transcript ol { margin: 0; padding-left: 1.2rem; }
+.transcript li { margin-bottom: .6rem; }
+
 /* Medien-Platzhalter (Urheberrecht) */
 .media-placeholder {
   display: grid;
@@ -940,9 +962,8 @@ fieldset legend { padding: 0 .4rem; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
+    animation: none !important;
+    transition: none !important;
   }
   .js .reveal { opacity: 1; transform: none; }
   .tile:hover, .tile:hover .tile-media img { transform: none; }

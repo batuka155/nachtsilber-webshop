@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Trailer-Generator (Werkzeug, nicht Teil der Website)</title>
+<style>
+  @font-face { font-family: "Cormorant Garamond"; font-weight: 300 700; src: url("/assets/fonts/cormorant-garamond/cormorant-garamond-latin-wght-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 300 700; src: url("/assets/fonts/cormorant-garamond/cormorant-garamond-latin-wght-italic.woff2") format("woff2"); }
+  @font-face { font-family: "Source Sans 3"; font-weight: 200 900; src: url("/assets/fonts/source-sans-3/source-sans-3-latin-wght-normal.woff2") format("woff2"); }
+  body { margin: 0; background: #000; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<script>
+/* Eigenes Werk © Nachtsilber Interactive.
+   Erzeugt den Trailer aus den eigenen SVG-Grafiken der Website (Canvas) und
+   einem mit der Web Audio API synthetisierten Soundtrack. Keine fremden Medien. */
+const W = 1280, H = 720, DURATION = 27;
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+const images = {};
+
+async function loadSvg(name, w, h) {
+  let txt = await (await fetch("/assets/img/" + name)).text();
+  txt = txt.replace("<svg ", `<svg width="${w}" height="${h}" `);
+  const url = URL.createObjectURL(new Blob([txt], { type: "image/svg+xml" }));
+  const img = new Image();
+  img.src = url;
+  await img.decode();
+  return img;
+}
+
+async function prepare() {
+  images.ruins = await loadSvg("hero-ruinen.svg", 2400, 900);
+  images.door = await loadSvg("kachel-schwelle.svg", 1600, 900);
+  images.crown = await loadSvg("kachel-chronisten.svg", 1600, 900);
+  images.abbey = await loadSvg("kachel-abtei.svg", 1600, 900);
+  await document.fonts.load('600 64px "Cormorant Garamond"');
+  await document.fonts.load('italic 500 40px "Cormorant Garamond"');
+  await document.fonts.load('400 28px "Source Sans 3"');
+}
+
+/* ---------- Hilfen ---------- */
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = x => x * x * (3 - 2 * x);
+// Ein-/Ausblenden: 0 vor a, 1 zwischen a+f und b-f, 0 nach b
+function window_(t, a, b, f = 0.9) { return ease(clamp((t - a) / f)) * ease(clamp((b - t) / f)); }
+function rand(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+
+function fog(t, strength) {
+  ctx.save();
+  for (let i = 0; i < 9; i++) {
+    const x = ((rand(i) * W * 1.6 + t * (14 + rand(i + 9) * 22)) % (W * 1.6)) - W * 0.3;
+    const y = H * (0.45 + rand(i + 3) * 0.5);
+    const r = 260 + rand(i + 5) * 260;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(200,192,186,${0.07 * strength})`);
+    g.addColorStop(1, "rgba(200,192,186,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  ctx.restore();
+}
+
+function embers(t, strength) {
+  ctx.save();
+  for (let i = 0; i < 40; i++) {
+    const speed = 18 + rand(i) * 30;
+    const y = H - ((t * speed + rand(i + 1) * H) % (H + 40));
+    const x = rand(i + 2) * W + Math.sin(t * 0.7 + i) * 18;
+    const a = (0.25 + 0.5 * rand(i + 4)) * strength * (0.6 + 0.4 * Math.sin(t * 3 + i));
+    ctx.fillStyle = `rgba(224,138,128,${clamp(a)})`;
+    ctx.beginPath(); ctx.arc(x, y, 1 + rand(i + 6) * 1.6, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function glow(x, y, r, a, color = "212,103,92") {
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, `rgba(${color},${a})`);
+  g.addColorStop(1, `rgba(${color},0)`);
+  ctx.fillStyle = g;
+  ctx.fillRect(x - r, y - r, r * 2, r * 2);
+}
+
+function vignette() {
+  const g = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.95);
+  g.addColorStop(0, "rgba(0,0,0,0)");
+  g.addColorStop(1, "rgba(0,0,0,0.75)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+}
+
+function text(str, y, size, alpha, opts = {}) {
+  if (alpha <= 0) return;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.font = `${opts.italic ? "italic " : ""}${opts.weight || 500} ${size}px ${opts.family || '"Cormorant Garamond"'}`;
+  ctx.fillStyle = opts.color || "#f3eee6";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  if (opts.spacing) ctx.letterSpacing = opts.spacing + "px";
+  ctx.shadowColor = "rgba(0,0,0,0.9)";
+  ctx.shadowBlur = 24;
+  ctx.fillText(str, W / 2 + (opts.spacing ? opts.spacing / 2 : 0), y);
+  ctx.restore();
+}
+
+function lantern(cx, cy, s, alpha) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(cx - 32 * s, cy - 32 * s);
+  ctx.scale(s, s);
+  ctx.strokeStyle = "#d4675c";
+  ctx.lineWidth = 3;
+  ctx.lineJoin = "round";
+  ctx.stroke(new Path2D("M36 9a4 4 0 1 1-8 0a4 4 0 1 1 8 0z"));
+  ctx.stroke(new Path2D("M23 19l4-6h10l4 6z"));
+  ctx.stroke(new Path2D("M23 19h18a2 2 0 0 1 2 2v24a2 2 0 0 1-2 2H23a2 2 0 0 1-2-2V21a2 2 0 0 1 2-2z"));
+  ctx.stroke(new Path2D("M18 47h28l-4 6H22z"));
+  ctx.fillStyle = "#f3e2c8";
+  ctx.fill(new Path2D("M32 25c6 7 5 14 0 17-5-3-6-10 0-17z"));
+  ctx.restore();
+}
+
+function drawImageCover(img, alpha, zoom, panX = 0, panY = 0) {
+  if (alpha <= 0) return;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  const s = Math.max(W / img.width, H / img.height) * zoom;
+  const w = img.width * s, h = img.height * s;
+  ctx.drawImage(img, (W - w) / 2 + panX, (H - h) / 2 + panY, w, h);
+  ctx.restore();
+}
+
+/* ---------- Szenen ---------- */
+function renderAt(t) {
+  ctx.fillStyle = "#08080a";
+  ctx.fillRect(0, 0, W, H);
+
+  // Szene 1 (0–6 s): Nebel, Text
+  const s1 = window_(t, 0, 6.2, 1.2);
+  glow(W * 0.7, H * 0.35, 520, 0.18 * s1);
+  fog(t, s1);
+  text("Vor hundert Jahren setzte König Aldric", H / 2 - 26, 46, window_(t, 1, 5.6));
+  text("die Nebelkrone auf.", H / 2 + 34, 46, window_(t, 1.4, 5.6));
+
+  // Szene 2 (6–12 s): Ruinen mit langsamer Fahrt
+  const s2 = window_(t, 6, 12.2, 1.2);
+  drawImageCover(images.ruins, s2, 1.12, -60 + (t - 6) * 18, 20);
+  fog(t, s2 * 1.4);
+  text("Der Nebel kam.", H * 0.3, 52, window_(t, 7, 11.6));
+  text("Und er blieb.", H * 0.3 + 62, 52, window_(t, 8.2, 11.6), { italic: true });
+
+  // Szene 3 (12–18 s): Tor aus Licht, Zoom
+  const s3 = window_(t, 12, 18.2, 1.2);
+  drawImageCover(images.door, s3, 1.05 + (t - 12) * 0.035);
+  embers(t, s3);
+  text("Du trägst das letzte Licht.", H * 0.16, 50, window_(t, 13, 17.6));
+
+  // Szene 4 (18–23.5 s): Krone und Titel
+  const s4 = window_(t, 18, 23.7, 1.2);
+  drawImageCover(images.crown, s4 * 0.75, 1.1 - (t - 18) * 0.02, 0, -40);
+  embers(t, s4 * 0.8);
+  glow(W / 2, H * 0.62, 420, 0.22 * s4);
+  text("VELMARATH", H * 0.62, 112, window_(t, 19, 23.4), { weight: 500, spacing: 18 });
+  text("Chronik der Nebelkrone", H * 0.62 + 84, 44, window_(t, 20, 23.4), { italic: true, color: "#e8e4dc" });
+
+  // Szene 5 (23.5–27 s): Logo und Verfügbarkeit
+  const s5 = window_(t, 23.5, 27.5, 0.8);
+  glow(W / 2, H * 0.38, 160, 0.35 * s5, "243,226,200");
+  lantern(W / 2, H * 0.38, 2.2, s5);
+  text("NACHTSILBER INTERACTIVE", H * 0.58, 34, s5, { weight: 600, spacing: 8 });
+  text("Jetzt erhältlich für Windows und Linux", H * 0.68, 28, window_(t, 24.2, 27.5, 0.8), { family: '"Source Sans 3"', weight: 400, color: "#e8e4dc" });
+
+  vignette();
+}
+window.renderAt = renderAt;
+
+/* ---------- Ton (Web Audio) ---------- */
+function buildAudio(ac, dest, t0) {
+  const master = ac.createGain();
+  master.gain.setValueAtTime(0, t0);
+  master.gain.linearRampToValueAtTime(0.9, t0 + 2);
+  master.gain.setValueAtTime(0.9, t0 + DURATION - 2);
+  master.gain.linearRampToValueAtTime(0, t0 + DURATION);
+  master.connect(dest);
+
+  // Grundton (Drone)
+  const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.setValueAtTime(260, t0);
+  lp.frequency.linearRampToValueAtTime(260, t0 + 17); lp.frequency.linearRampToValueAtTime(900, t0 + 22); lp.frequency.linearRampToValueAtTime(300, t0 + 26);
+  const dg = ac.createGain(); dg.gain.value = 0.10; lp.connect(dg).connect(master);
+  [55, 55.35, 82.4].forEach(f => { const o = ac.createOscillator(); o.type = "sawtooth"; o.frequency.value = f; o.connect(lp); o.start(t0); o.stop(t0 + DURATION); });
+
+  // Wind (gefiltertes Rauschen mit langsamer Modulation)
+  const buf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
+  const d = buf.getChannelData(0); let seed = 1;
+  for (let i = 0; i < d.length; i++) { seed = (seed * 16807) % 2147483647; d[i] = (seed / 2147483647) * 2 - 1; }
+  const noise = ac.createBufferSource(); noise.buffer = buf; noise.loop = true;
+  const bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 480; bp.Q.value = 0.8;
+  const wg = ac.createGain(); wg.gain.value = 0.045;
+  const lfo = ac.createOscillator(); lfo.frequency.value = 0.13; const lfoG = ac.createGain(); lfoG.gain.value = 0.03; lfo.connect(lfoG).connect(wg.gain);
+  const lfo2 = ac.createOscillator(); lfo2.frequency.value = 0.07; const lfo2G = ac.createGain(); lfo2G.gain.value = 260; lfo2.connect(lfo2G).connect(bp.frequency);
+  noise.connect(bp).connect(wg).connect(master);
+  noise.start(t0); lfo.start(t0); lfo2.start(t0); noise.stop(t0 + DURATION); lfo.stop(t0 + DURATION); lfo2.stop(t0 + DURATION);
+
+  // Glocke (inharmonische Teiltöne mit Abklingen)
+  function bell(time, f, vol = 0.22) {
+    [[1, 1], [2.0, 0.6], [2.76, 0.45], [5.4, 0.25], [0.5, 0.5]].forEach(([m, a]) => {
+      const o = ac.createOscillator(); o.type = "sine"; o.frequency.value = f * m;
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0, time); g.gain.linearRampToValueAtTime(vol * a, time + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, time + 5 / Math.sqrt(m));
+      o.connect(g).connect(master); o.start(time); o.stop(time + 6);
+    });
+  }
+  bell(t0 + 6.0, 196);
+  bell(t0 + 12.0, 174.6);
+  bell(t0 + 18.0, 220, 0.26);
+
+  // Akkord-Schwellung zum Titel
+  [220, 261.63, 329.63, 110].forEach(f => {
+    const o = ac.createOscillator(); o.type = "triangle"; o.frequency.value = f;
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0, t0 + 18); g.gain.linearRampToValueAtTime(0.05, t0 + 21); g.gain.linearRampToValueAtTime(0, t0 + 24);
+    o.connect(g).connect(master); o.start(t0 + 18); o.stop(t0 + 24.5);
+  });
+
+  // Glockenspiel aus drei Tönen beim Logo
+  [[23.6, 659.25], [23.95, 523.25], [24.3, 880]].forEach(([tt, f]) => {
+    const o = ac.createOscillator(); o.type = "sine"; o.frequency.value = f;
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0, t0 + tt); g.gain.linearRampToValueAtTime(0.12, t0 + tt + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + tt + 2.2);
+    o.connect(g).connect(master); o.start(t0 + tt); o.stop(t0 + tt + 2.5);
+  });
+}
+
+/* ---------- Aufnahme ---------- */
+window.record = async function () {
+  await prepare();
+  const ac = new AudioContext({ sampleRate: 48000 });
+  await ac.resume();
+  const dest = ac.createMediaStreamDestination();
+  const stream = new MediaStream([...canvas.captureStream(30).getVideoTracks(), ...dest.stream.getAudioTracks()]);
+  const type = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus"].find(m => MediaRecorder.isTypeSupported(m));
+  const rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 2500000, audioBitsPerSecond: 128000 });
+  const chunks = [];
+  rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+  const done = new Promise(r => rec.onstop = r);
+  const t0 = ac.currentTime + 0.3;
+  buildAudio(ac, dest, t0);
+  renderAt(0);
+  rec.start(250);
+  const recStart = performance.now();
+  await new Promise(resolve => {
+    function frame() {
+      const t = ac.currentTime - t0;
+      renderAt(Math.max(0, t));
+      if (t < DURATION + 0.2) requestAnimationFrame(frame); else resolve();
+    }
+    requestAnimationFrame(frame);
+  });
+  rec.stop();
+  await done;
+  const seconds = (performance.now() - recStart) / 1000;
+  const blob = new Blob(chunks, { type: "video/webm" });
+  const b = new Uint8Array(await blob.arrayBuffer());
+  let s = ""; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+  return { mime: type, base64: btoa(s), seconds };
+};
+
+window.poster = async function (t) {
+  await prepare();
+  renderAt(t);
+  return canvas.toDataURL("image/jpeg", 0.86).split(",")[1];
+};
+window.prepare = prepare;
+</script>
+</body>
+</html>
