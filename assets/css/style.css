@@ -409,22 +409,25 @@ img, svg { max-width: 100%; height: auto; display: block; }
   pointer-events: none;
 }
 .hero::before {
-  bottom: 8%; height: 40%;
+  /* obere Nebelbank: liegt höher, damit sie auch bei offenem Banner sichtbar bleibt */
+  bottom: 24%; height: 48%;
   background:
-    radial-gradient(ellipse 30% 50% at 20% 60%, rgba(200, 192, 186, .10), transparent 70%),
-    radial-gradient(ellipse 35% 45% at 70% 50%, rgba(200, 192, 186, .08), transparent 70%);
-  animation: fog-drift 38s ease-in-out infinite alternate;
+    radial-gradient(ellipse 30% 50% at 20% 60%, rgba(200, 192, 186, .17), transparent 70%),
+    radial-gradient(ellipse 35% 45% at 70% 50%, rgba(200, 192, 186, .14), transparent 70%);
+  animation: fog-drift 26s ease-in-out infinite alternate;
 }
 .hero::after {
-  bottom: 0; height: 35%;
+  bottom: 0; height: 38%;
   background:
-    radial-gradient(ellipse 40% 60% at 40% 70%, rgba(190, 184, 178, .12), transparent 70%),
-    radial-gradient(ellipse 30% 50% at 85% 60%, rgba(190, 184, 178, .09), transparent 70%);
-  animation: fog-drift 52s ease-in-out infinite alternate-reverse;
+    radial-gradient(ellipse 40% 60% at 40% 70%, rgba(190, 184, 178, .19), transparent 70%),
+    radial-gradient(ellipse 30% 50% at 85% 60%, rgba(190, 184, 178, .15), transparent 70%);
+  animation: fog-drift 34s ease-in-out infinite alternate-reverse;
 }
+/* Ruhige, langsame Bewegung ohne Blinken (WCAG 2.3.1); anhaltbar über den Schalter (2.2.2),
+   bei „Bewegung reduzieren“ ganz aus. */
 @keyframes fog-drift {
-  from { transform: translateX(-6%); }
-  to   { transform: translateX(6%); }
+  from { transform: translateX(-14%); }
+  to   { transform: translateX(14%); }
 }
 .hero-content {
   padding-block: 6rem 9rem;
@@ -495,7 +498,8 @@ html:not(.js) .motion-toggle { display: none; }
   margin: 2.5rem 0 0;
   padding: 0;
   list-style: none;
-  color: var(--muted);
+  /* heller als --muted, damit der Kontrast auch im hellsten Nebel über 4,5:1 bleibt */
+  color: #c4beb5;
   font-size: .95rem;
 }
 
@@ -990,6 +994,20 @@ fieldset legend { padding: 0 .4rem; }
 .consent-text { margin: .25rem 0 1rem; max-width: 80ch; }
 .consent fieldset { margin-bottom: 1rem; }
 .consent-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+/* Breite Bildschirme: Text links, Auswahl und Schaltflächen rechts. Das Banner wird
+   dadurch deutlich niedriger. DOM- und Tab-Reihenfolge bleiben unverändert. */
+@media (min-width: 60rem) {
+  .consent-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+  .consent-inner > h2 { grid-column: 1; grid-row: 1; }
+  .consent-inner > .consent-text { grid-column: 1; grid-row: 2 / span 2; margin-bottom: 0; }
+  .consent-inner > fieldset { grid-column: 2; grid-row: 1 / span 2; margin-bottom: 1rem; }
+  .consent-inner > .consent-actions { grid-column: 2; grid-row: 3; }
+}
 /* Bei wenig Höhe (z. B. 400 % Zoom) bleibt mehr Platz für den Inhalt */
 @media (max-height: 500px) { .consent { max-height: 40vh; } }
 
