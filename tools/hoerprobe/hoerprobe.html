@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><meta charset="utf-8"><title>Hörprobe-Generator (Werkzeug, nicht Teil der Website)</title></head>
+<body>
+<script>
+/* Hörprobe „Laternenlicht“ aus dem Original-Soundtrack (Auszug, 24 Sekunden).
+   KI-generiert (Claude, Anthropic), im Auftrag von Nachtsilber Interactive.
+   Vollständig mit der Web Audio API synthetisiert (keine Samples), wie die Klangmarke.
+   Aufbau:
+   0–3 s    Wind (gefiltertes Rauschen) blendet ein
+   1–24 s   tiefe Fläche auf A (A1, A2, E3), langsam atmend
+   4–20 s   ruhige Melodie (weicher Flötenklang) in a-Moll
+   6/12/18 s die drei Glocken der Klangmarke: E5, C5, A5
+   21–24 s  Ausblenden                                                   */
+var SR = 22050, LEN = 24;
+
+function noiseBuffer(ac, seconds, seed) {
+  var buf = ac.createBuffer(1, Math.floor(SR * seconds), SR);
+  var d = buf.getChannelData(0);
+  var s = seed;
+  for (var i = 0; i < d.length; i++) { s = (s * 16807) % 2147483647; d[i] = (s / 2147483647) * 2 - 1; }
+  return buf;
+}
+
+function build(ac) {
+  var master = ac.createGain();
+  master.gain.setValueAtTime(0, 0);
+  master.gain.linearRampToValueAtTime(1, 2.5);
+  master.gain.setValueAtTime(1, 21);
+  master.gain.linearRampToValueAtTime(0, LEN);
+  master.connect(ac.destination);
+
+  // Wind
+  var n = ac.createBufferSource(); n.buffer = noiseBuffer(ac, LEN, 11);
+  var lp = ac.createBiquadFilter(); lp.type = "bandpass"; lp.Q.value = 0.7;
+  lp.frequency.setValueAtTime(400, 0);
+  lp.frequency.linearRampToValueAtTime(900, 8);
+  lp.frequency.linearRampToValueAtTime(350, 15);
+  lp.frequency.linearRampToValueAtTime(800, LEN);
+  var ng = ac.createGain(); ng.gain.value = 0.05;
+  n.connect(lp); lp.connect(ng); ng.connect(master); n.start(0);
+
+  // Fläche
+  var pad = [[55, "sawtooth", 0.05], [110, "sawtooth", 0.04], [110.4, "sawtooth", 0.04], [164.81, "triangle", 0.05]];
+  var padFilter = ac.createBiquadFilter(); padFilter.type = "lowpass"; padFilter.Q.value = 0.5;
+  padFilter.frequency.setValueAtTime(300, 0);
+  padFilter.frequency.linearRampToValueAtTime(700, 10);
+  padFilter.frequency.linearRampToValueAtTime(400, LEN);
+  padFilter.connect(master);
+  pad.forEach(function (p) {
+    var o = ac.createOscillator(); o.type = p[1]; o.frequency.value = p[0];
+    var g = ac.createGain(); g.gain.setValueAtTime(0, 1); g.gain.linearRampToValueAtTime(p[2], 4);
+    o.connect(g); g.connect(padFilter); o.start(1); o.stop(LEN);
+  });
+
+  // Melodie (a-Moll): Startzeit, Frequenz, Dauer
+  var melody = [
+    [4.0, 440.00, 1.6], [5.6, 392.00, 0.8], [6.4, 329.63, 2.2],
+    [9.0, 349.23, 1.2], [10.2, 329.63, 0.8], [11.0, 293.66, 0.8], [11.8, 329.63, 2.4],
+    [14.6, 261.63, 1.2], [15.8, 293.66, 0.8], [16.6, 329.63, 1.2], [17.8, 392.00, 0.8], [18.6, 440.00, 2.8]
+  ];
+  melody.forEach(function (m) {
+    var t = m[0];
+    var o = ac.createOscillator(); o.type = "sine"; o.frequency.value = m[1];
+    var vib = ac.createOscillator(); vib.frequency.value = 5;
+    var vibGain = ac.createGain(); vibGain.gain.value = 2.5;
+    vib.connect(vibGain); vibGain.connect(o.frequency);
+    var g = ac.createGain();
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.13, t + 0.15);
+    g.gain.setValueAtTime(0.13, t + m[2] - 0.2);
+    g.gain.linearRampToValueAtTime(0, t + m[2] + 0.3);
+    o.connect(g); g.connect(master);
+    o.start(t); vib.start(t); o.stop(t + m[2] + 0.4); vib.stop(t + m[2] + 0.4);
+  });
+
+  // Glocken der Klangmarke
+  function bell(t, f, vol) {
+    [[1, 1], [2.0, 0.5], [2.76, 0.35], [5.4, 0.15]].forEach(function (p) {
+      var o = ac.createOscillator(); o.type = "sine"; o.frequency.value = f * p[0];
+      var g = ac.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * p[1], t + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 3 / Math.sqrt(p[0]));
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + 3.1);
+    });
+  }
+  bell(6.0, 659.25, 0.16);
+  bell(12.0, 523.25, 0.16);
+  bell(18.0, 880.00, 0.18);
+}
+
+function toWav(audioBuffer) {
+  var ch = audioBuffer.getChannelData(0);
+  var peak = 0;
+  for (var i = 0; i < ch.length; i++) { if (Math.abs(ch[i]) > peak) peak = Math.abs(ch[i]); }
+  var gain = 1;
+  if (peak > 0) gain = 0.89 / peak; // Normalisieren auf etwa -1 dBFS
+  var data = new DataView(new ArrayBuffer(44 + ch.length * 2));
+  function str(o, s) { for (var k = 0; k < s.length; k++) data.setUint8(o + k, s.charCodeAt(k)); }
+  str(0, "RIFF"); data.setUint32(4, 36 + ch.length * 2, true); str(8, "WAVE"); str(12, "fmt ");
+  data.setUint32(16, 16, true); data.setUint16(20, 1, true); data.setUint16(22, 1, true);
+  data.setUint32(24, SR, true); data.setUint32(28, SR * 2, true); data.setUint16(32, 2, true); data.setUint16(34, 16, true);
+  str(36, "data"); data.setUint32(40, ch.length * 2, true);
+  for (var j = 0; j < ch.length; j++) data.setInt16(44 + j * 2, Math.max(-1, Math.min(1, ch[j] * gain)) * 0x7fff, true);
+  return new Uint8Array(data.buffer);
+}
+
+window.renderWav = async function () {
+  var ac = new OfflineAudioContext(1, SR * LEN, SR);
+  build(ac);
+  var out = await ac.startRendering();
+  var bytes = toWav(out);
+  var s = "";
+  for (var i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+};
+</script>
+</body>
+</html>

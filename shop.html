@@ -178,13 +178,14 @@
       <article class="feature reveal">
         <h3>Original-Soundtrack</h3>
         <p>32 Stücke, MP3 und FLAC.</p>
-        <!-- TODO URHEBERRECHT: Hörprobe auswählen (Musikstück unter freier Lizenz, z. B. von Wikimedia Commons).
-             Datei unter assets/audio/ ablegen und den Platzhalter ersetzen durch:
-             <audio controls preload="none" src="assets/audio/…"></audio> (kein Autoplay)
-             plus Titel, Urheber, Lizenz und Link. Die Zeile „Musik“ in medien.html ausfüllen. -->
-        <div class="media-placeholder media-placeholder-auto">
-          <p><strong>Platzhalter für eine Hörprobe</strong><br>Musikstück mit Angabe von Urheber und Lizenz folgt.</p>
-        </div>
+        <!-- Hörprobe: KI-generiert (Claude, Anthropic), erzeugt mit tools/hoerprobe/. Kein Autoplay, native Steuerung (Tastatur). -->
+        <figure class="audio-sample">
+          <figcaption id="hoerprobe-titel">Hörprobe: „Laternenlicht“ (24 Sekunden)</figcaption>
+          <audio controls preload="none" src="assets/audio/hoerprobe-laternenlicht.wav" aria-labelledby="hoerprobe-titel" aria-describedby="hoerprobe-text">
+            <a href="assets/audio/hoerprobe-laternenlicht.wav">Hörprobe herunterladen (WAV, 1 MB)</a>
+          </audio>
+          <p class="hint" id="hoerprobe-text">Instrumental, ohne Gesang und Sprache. Wind und eine tiefe, ruhige Klangfläche, darüber eine langsame Flötenmelodie in Moll. Dazwischen erklingen die drei Glocken der Nachtsilber-Klangmarke. Startet nur auf Klick.</p>
+        </figure>
         <p class="price">9,99 €<small>inkl. USt.</small></p>
         <button type="button" class="btn btn-small" data-add-to-cart="soundtrack">In den Warenkorb<span class="visually-hidden">: Original-Soundtrack</span></button>
       </article>

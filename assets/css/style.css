@@ -954,8 +954,15 @@ fieldset legend { padding: 0 .4rem; }
 .space-top-xl { margin-top: 3.5rem; }
 .section.section-tight { padding-top: 1rem; }
 .figure-flush { margin: 3rem 0 0; }
-.media-placeholder.media-placeholder-wide { aspect-ratio: 21 / 9; }
-.media-placeholder.media-placeholder-auto { aspect-ratio: auto; margin-bottom: 1rem; }
+.photo-wide { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; background: var(--bg-2); border: 1px solid var(--line-soft); }
+
+/* Hörprobe im Shop */
+.audio-sample { margin: 0 0 1.25rem; }
+.audio-sample figcaption { color: var(--text-strong); font-weight: 600; font-size: .95rem; margin: 0 0 .5rem; }
+.audio-sample audio { display: block; width: 100%; min-height: 44px; }
+.audio-sample audio:focus,
+.audio-sample audio:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
+.audio-sample .hint { color: var(--muted); font-size: .92rem; margin: .6rem 0 0; }
 
 /* ---------- Cookie-Banner (nicht modal) ---------- */
 .consent {
