@@ -178,7 +178,7 @@
       }
       banner.hidden = true;
       updateBannerSpace();
-      announce("Ihre Cookie-Einstellungen wurden gespeichert.");
+      announce("Ihre Einwilligung wurde gespeichert.");
       if (analyticsAllowed) analytics.track("page_view");
     }
 
