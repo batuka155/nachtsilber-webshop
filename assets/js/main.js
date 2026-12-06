@@ -487,12 +487,41 @@
     announce("Bestellung abgeschlossen. Dies war nur eine Demo.");
   }
 
+  /* ---------- Untertitel ein-/ausschalten (Trailer) ---------- */
+  // Feste Beschriftung "Untertitel"; der Zustand steht nur in aria-pressed.
+  // Ohne JavaScript bleibt die Schaltfläche verborgen (Attribut hidden).
+  function initSubtitleToggle() {
+    var btn = document.querySelector("[data-subtitle-toggle]");
+    if (!btn) return;
+    var figure = btn.closest("figure");
+    var video = figure && figure.querySelector("video");
+    if (!video || !video.textTracks || !video.textTracks.length) return;
+    var track = null;
+    for (var i = 0; i < video.textTracks.length; i++) {
+      var k = video.textTracks[i].kind;
+      if (k === "captions" || k === "subtitles") { track = video.textTracks[i]; break; }
+    }
+    if (!track) return;
+    track.mode = "showing";
+    function sync() { btn.setAttribute("aria-pressed", track.mode === "showing" ? "true" : "false"); }
+    btn.addEventListener("click", function () {
+      track.mode = track.mode === "showing" ? "hidden" : "showing";
+      sync();
+    });
+    // Falls die Untertitel über die Videosteuerung umgeschaltet werden
+    video.textTracks.addEventListener("change", sync);
+    sync();
+    var wrap = btn.closest(".trailer-controls");
+    if (wrap) wrap.hidden = false;
+  }
+
   /* ---------- Start ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     initNav();
     initReveal();
     initMotionToggle();
     initBrand();
+    initSubtitleToggle();
     initConsent();
     updateCartCount();
     initAddToCart();

@@ -915,6 +915,7 @@ fieldset legend { padding: 0 .4rem; }
 }
 .trailer video:focus,
 .trailer video:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
+.trailer-controls { margin: .9rem 0 0; }
 .trailer figcaption, figure figcaption { color: var(--muted); font-size: .95rem; margin-top: .75rem; max-width: 70ch; }
 .transcript {
   max-width: 50rem;
