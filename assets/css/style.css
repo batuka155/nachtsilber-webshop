@@ -954,7 +954,8 @@ fieldset legend { padding: 0 .4rem; }
 .space-top-xl { margin-top: 3.5rem; }
 .section.section-tight { padding-top: 1rem; }
 .figure-flush { margin: 3rem 0 0; }
-.photo-wide { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; background: var(--bg-2); border: 1px solid var(--line-soft); }
+/* Foto vollständig im Originalformat zeigen (nicht beschneiden) */
+.photo { width: 100%; height: auto; background: var(--bg-2); border: 1px solid var(--line-soft); }
 
 /* Hörprobe im Shop */
 .audio-sample { margin: 0 0 1.25rem; }
