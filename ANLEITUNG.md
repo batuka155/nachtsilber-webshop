@@ -67,7 +67,6 @@ Baue den Webshop als statische Website mit HTML, CSS und JavaScript, ohne Build-
 Betrifft: Impressum, Datenschutzerklärung, Barrierefreiheitserklärung, Lizenzbedingungen und Haftung, Cookie-Banner-Text, Ergebnis der Markenrecherche.
 - Lege Seitenstruktur und Überschriften an, aber schreib keine Rechtstexte.
 - Markiere jede Stelle im Code mit `<!-- TODO RECHTLICH: was hierhin gehört -->` und sichtbar auf der Seite mit einem gelben Kasten `[[RECHTLICH AUSFÜLLEN: ...]]`.
-- Liste alle Stellen in RECHTLICHES-TODO.md: Datei, Abschnitt, was hingehört, zugehörige Aufgabe.
 - Die Datenschutzerklärung bekommt als Gliederung alle Verarbeitungen, die die Seite wirklich hat: Kontaktformular, Warenkorb, Checkout, Cookies, Analytics-Mock, Hosting über GitHub Pages.
 
 ---

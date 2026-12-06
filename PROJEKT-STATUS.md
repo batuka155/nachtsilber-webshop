@@ -7,7 +7,7 @@ Zuerst ANLEITUNG.md lesen, dann diese Datei.
 
 ## Erledigt
 - [x] Phase 1: KONZEPT.md (am 2026-12-04 freigegeben, Akzentfarbe gedämpftes Rot)
-- [x] Phase 2: 13 Seiten, Design nach Teil C, Mock-Prozesse, RECHTLICHES-TODO.md
+- [x] Phase 2: 13 Seiten, Design nach Teil C, Mock-Prozesse
 - [x] Phase 3: WCAG 2.2 AA geprüft und Fehler behoben, siehe A11Y-BERICHT.md. Die Prüfskripte liegen in `tools/a11y/` (`npm install`, dann `npm run pruefen`). **Nach jeder Änderung an Seiten erneut ausführen.**
 - [x] Phase 4: Eigener Trailer (Video und Ton) mit WebVTT-Untertiteln, Bildbeschreibung und Textfassung; Platzhalter für Foto (ueber-uns.html) und Hörprobe (shop.html); Medientabelle in medien.html mit Abschnitt „So stellen wir die Verwertungsrechte sicher“
 
@@ -16,13 +16,13 @@ Zuerst ANLEITUNG.md lesen, dann diese Datei.
 - [x] Phase 6: README.md (Projektbeschreibung, Anleitung für GitHub Pages, Link, Werkzeuge)
 
 ## Offen (Projektinhaber)
-- [ ] Rechtstexte: schreibt der Projektinhaber, siehe RECHTLICHES-TODO.md (47 Stellen)
+- [x] Rechtstexte: vom Projektinhaber geschrieben und eingefügt
 - [ ] Medien von Wikimedia Commons: wählt der Projektinhaber aus. 2 Stellen mit `<!-- TODO URHEBERRECHT -->`: Foto in ueber-uns.html, Hörprobe in shop.html; dazu die Zeilen „Foto“ und „Hörprobe“ in medien.html.
 
 ## Nächster Schritt
 Kein Programmierschritt mehr offen. Sobald der Projektinhaber Rechtstexte oder Commons-Medien liefert:
 1. Die gelben Kästen bzw. Platzhalter ersetzen. Der Cookie-Banner-Text steht in allen 13 Dateien.
-2. Den passenden Eintrag in RECHTLICHES-TODO.md abhaken bzw. die Zeile in medien.html ausfüllen.
+2. Die Zeile in medien.html ausfüllen.
 3. `tools/a11y`: `npm run pruefen` ausführen (Kontrast der neuen Texte, alt-Texte, Audio ohne Autoplay).
 4. Committen und pushen. GitHub Pages aktualisiert sich automatisch.
 - Vor der Abgabe empfohlen: kurzer Test mit einem Screenreader (z. B. NVDA) und mit WAVE im Browser

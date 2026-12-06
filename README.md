@@ -18,7 +18,7 @@ Statischer Webshop eines fiktiven Wiener Spielestudios, erstellt als Übung zu B
 | 5 – Datenschutz | Datenschutzerklärung für Hosting, Cookies/localStorage, Warenkorb, Kasse, Kontaktformular, Analyse-Attrappe | `datenschutz.html` |
 | 6 – Gewerbe | Kontaktseite, Impressum nach § 24 MedienG | `kontakt.html`, `impressum.html` |
 
-Die Rechtstexte schreibt der Projektinhaber selbst. Alle offenen Stellen sind auf der Website gelb markiert und in [RECHTLICHES-TODO.md](RECHTLICHES-TODO.md) aufgelistet.
+Die Rechtstexte schreibt der Projektinhaber selbst. Sie sind auf den jeweiligen Seiten eingefügt.
 
 ## Aufbau
 
@@ -76,7 +76,6 @@ Voraussetzungen: Node.js und Google Chrome. Ein anderer Chrome-Pfad lässt sich 
 - [PROJEKT-STATUS.md](PROJEKT-STATUS.md) – Stand, offene Punkte, technische Hinweise
 - [KONZEPT.md](KONZEPT.md) – Unternehmen, Spiel, Geschäftsmodell
 - [A11Y-BERICHT.md](A11Y-BERICHT.md) – Ergebnisse der Barrierefreiheitsprüfung
-- [RECHTLICHES-TODO.md](RECHTLICHES-TODO.md) – offene Rechtstexte
 
 ## Lizenz der Inhalte
 

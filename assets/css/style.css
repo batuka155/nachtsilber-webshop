@@ -561,13 +561,16 @@ html:not(.js) .motion-toggle { display: none; }
 .prose li { margin-bottom: .4em; }
 
 .grid-2 { display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
-/* Zwei Spalten vertikal zueinander zentriert, oben und unten gleicher Abstand.
-   Nur wenn die Spalten nebeneinander stehen (ab 49rem); auf dem Handy unverändert. */
+/* Graue Abschnitte: oben und unten gleicher Abstand, zweispaltiger Inhalt
+   vertikal zueinander zentriert. Nur ab 49rem (Spalten nebeneinander);
+   auf dem Handy unverändert. */
 @media (min-width: 49rem) {
-  .section.section-alt.section-centered { padding-top: clamp(4rem, 9vw, 7.5rem); }
-  .grid-2.grid-center { align-items: center; }
-  .grid-2.grid-center > *,
-  .grid-2.grid-center > * > :last-child { margin-bottom: 0; }
+  .section.section-alt { padding-top: clamp(4rem, 9vw, 7.5rem); }
+  .section-alt .grid-2 { align-items: center; }
+  .section-alt .wrap > :last-child,
+  .section-alt .wrap > :last-child > :last-child,
+  .section-alt .grid-2 > *,
+  .section-alt .grid-2 > * > :last-child { margin-bottom: 0; }
 }
 .grid-3 { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
 
