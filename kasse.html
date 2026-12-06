@@ -18,8 +18,8 @@
 
 <section id="consent" class="consent" aria-labelledby="consent-title" hidden>
   <div class="wrap consent-inner">
-    <h2 id="consent-title">Cookies und lokale Speicherung</h2>
-    <p class="consent-text">Wir, die Nachtsilber Interactive GmbH, möchten mit Ihrer Einwilligung eine Analysefunktion verwenden, um Seitenaufrufe und Warenkorbaktionen lokal in Ihrem Browser aufzuzeichnen. Es werden dabei keine Daten an uns oder Dritte übermittelt. Rechtsgrundlage ist Ihre Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO. Sie können Ihre Einwilligung jederzeit über „Nur notwendige“ widerrufen. Weitere Informationen finden Sie in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+    <h2 id="consent-title">Einwilligung und lokale Speicherung</h2>
+    <p class="consent-text">Wir, die Nachtsilber Interactive GmbH, möchten mit Ihrer Einwilligung eine Analysefunktion verwenden, um Seitenaufrufe und Warenkorbaktionen lokal in Ihrem Browser aufzuzeichnen. Dabei werden keine Daten an uns oder Dritte übermittelt. Rechtsgrundlage ist Ihre Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO. Sie können Ihre Einwilligung jederzeit über „Nur notwendige“ oder über „Einwilligung ändern“ im Footer widerrufen. Weitere Informationen finden Sie in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
     <fieldset>
       <legend>Kategorien</legend>
       <div class="check"><input type="checkbox" id="consent-necessary" checked disabled><label for="consent-necessary">Notwendig (Warenkorb, Einstellungen) – immer aktiv</label></div>
@@ -104,25 +104,21 @@
         <div class="field">
           <div class="check">
             <input type="checkbox" id="co-lizenz" name="lizenz" required aria-describedby="co-lizenz-error">
-            <label for="co-lizenz" data-short="Zustimmung zu den Lizenzbedingungen">Zustimmung zu den <a href="lizenz.html">Lizenzbedingungen</a><span class="required-mark" aria-hidden="true">*</span></label>
+            <label for="co-lizenz" data-short="Zustimmung zu den Lizenzbedingungen">Ich habe die <a href="lizenz.html">Lizenzbedingungen</a> gelesen und stimme ihnen zu.<span class="required-mark" aria-hidden="true">*</span></label>
           </div>
-          <!-- TODO RECHTLICH: Formulierung der Zustimmung zu den Lizenzbedingungen (Checkbox-Text) -->
-<div class="legal-todo" role="note"><strong>[[RECHTLICH AUSFÜLLEN: Formulierung der Zustimmung zu den Lizenzbedingungen (Checkbox-Text)]]</strong></div>
           <p class="field-error" id="co-lizenz-error"></p>
         </div>
 
         <div class="field">
+          <p class="hint" id="co-ruecktritt-hint">Als Verbraucher haben Sie grundsätzlich das Recht, binnen 14 Tagen ohne Angabe von Gründen vom Vertrag zurückzutreten. Bei digitalen Inhalten, die nicht auf einem körperlichen Datenträger geliefert werden, erlischt dieses Recht, sobald wir mit Ihrer ausdrücklichen Zustimmung mit der Bereitstellung begonnen haben und Sie bestätigt haben, dass Sie dadurch Ihr Rücktrittsrecht verlieren (§ 18 Abs. 1 Z 11 FAGG).</p>
           <div class="check">
-            <input type="checkbox" id="co-ruecktritt" name="ruecktritt" required aria-describedby="co-ruecktritt-error">
-            <label for="co-ruecktritt" data-short="Zustimmung zur sofortigen Bereitstellung">Zustimmung zur sofortigen Bereitstellung der digitalen Inhalte<span class="required-mark" aria-hidden="true">*</span></label>
+            <input type="checkbox" id="co-ruecktritt" name="ruecktritt" required aria-describedby="co-ruecktritt-hint co-ruecktritt-error">
+            <label for="co-ruecktritt" data-short="Zustimmung zum Beginn der Bereitstellung vor Ablauf der Rücktrittsfrist">Ich stimme ausdrücklich zu, dass die Nachtsilber Interactive GmbH vor Ablauf der Rücktrittsfrist mit der Bereitstellung des Downloads beginnt. Mir ist bekannt, dass ich dadurch mein Rücktrittsrecht verliere.<span class="required-mark" aria-hidden="true">*</span></label>
           </div>
-          <!-- TODO RECHTLICH: Hinweis und Zustimmung zum Rücktrittsrecht bei digitalen Inhalten (vorzeitiger Beginn der Bereitstellung) -->
-<div class="legal-todo" role="note"><strong>[[RECHTLICH AUSFÜLLEN: Hinweis und Zustimmung zum Rücktrittsrecht bei digitalen Inhalten (vorzeitiger Beginn der Bereitstellung)]]</strong></div>
           <p class="field-error" id="co-ruecktritt-error"></p>
         </div>
 
-        <!-- TODO RECHTLICH: Kurzer Datenschutzhinweis zur Bestellung mit Link zur Datenschutzerklärung -->
-<div class="legal-todo" role="note"><strong>[[RECHTLICH AUSFÜLLEN: Kurzer Datenschutzhinweis zur Bestellung mit Link zur Datenschutzerklärung]]</strong></div>
+        <p class="hint">Ihre Angaben verwenden wir ausschließlich zur Abwicklung Ihrer Bestellung und zum Versand des Lizenzschlüssels. Weitere Informationen finden Sie in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
 
         <div><button type="submit" class="btn">Kostenpflichtig bestellen (Demo)</button></div>
       </form>
