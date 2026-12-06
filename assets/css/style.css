@@ -322,6 +322,14 @@ img, svg { max-width: 100%; height: auto; display: block; }
   .main-nav a::after { display: none; }
   .main-nav a[aria-current="page"] { color: var(--accent); }
   .js .main-nav:not(.is-open) { display: none; }
+  /* Header mit offenem Menü ist nie höher als der sichtbare Bereich (ohne Banner)
+     und scrollt dann selbst, damit jeder Menüpunkt erreichbar bleibt (WCAG 1.4.10, 2.4.7) */
+  .site-header {
+    max-height: calc(100vh - var(--banner-h));
+    max-height: calc(100dvh - var(--banner-h));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
 }
 
 /* ---------- Buttons ---------- */
@@ -940,6 +948,15 @@ fieldset legend { padding: 0 .4rem; }
   text-align: center;
 }
 
+/* ---------- Abstands-Hilfsklassen (statt Inline-Styles) ---------- */
+.space-top-md { margin-top: 2.5rem; }
+.space-top-lg { margin-top: 3rem; }
+.space-top-xl { margin-top: 3.5rem; }
+.section.section-tight { padding-top: 1rem; }
+.figure-flush { margin: 3rem 0 0; }
+.media-placeholder.media-placeholder-wide { aspect-ratio: 21 / 9; }
+.media-placeholder.media-placeholder-auto { aspect-ratio: auto; margin-bottom: 1rem; }
+
 /* ---------- Cookie-Banner (nicht modal) ---------- */
 .consent {
   position: fixed;
@@ -957,6 +974,8 @@ fieldset legend { padding: 0 .4rem; }
 .consent .legal-todo { margin: .5rem 0 1rem; font-size: .88rem; }
 .consent fieldset { margin-bottom: 1rem; }
 .consent-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+/* Bei wenig Höhe (z. B. 400 % Zoom) bleibt mehr Platz für den Inhalt */
+@media (max-height: 500px) { .consent { max-height: 40vh; } }
 
 /* ---------- Footer ---------- */
 .site-footer {

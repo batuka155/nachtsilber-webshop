@@ -30,7 +30,8 @@
   function readJSON(key, fallback) {
     try {
       var raw = window.localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : fallback;
+      if (!raw) return fallback;
+      return JSON.parse(raw);
     } catch (e) { return fallback; }
   }
   function writeJSON(key, value) {
@@ -156,7 +157,8 @@
     var analyticsBox = document.getElementById("consent-analytics");
 
     function updateBannerSpace() {
-      var h = banner.hidden ? 0 : banner.offsetHeight;
+      var h = 0;
+      if (!banner.hidden) h = banner.offsetHeight;
       document.documentElement.style.setProperty("--banner-h", h + "px");
     }
     function show(focus) {
@@ -300,7 +302,8 @@
         render();
         var again = root.querySelector('[data-id="' + id + '"][data-qty="' + qtyBtn.getAttribute("data-qty") + '"]');
         if (again) again.focus(); else focusCartHeading();
-        announce(next <= 0 ? "„" + PRODUCTS[id].name + "“ wurde entfernt." : "Anzahl von „" + PRODUCTS[id].name + "“: " + next + ".");
+        if (next <= 0) announce("„" + PRODUCTS[id].name + "“ wurde entfernt.");
+        else announce("Anzahl von „" + PRODUCTS[id].name + "“: " + next + ".");
       } else if (removeBtn) {
         var rid = removeBtn.getAttribute("data-remove");
         delete cart[rid];
@@ -332,10 +335,18 @@
     if (el.type === "radio") {
       var fs = el.closest("fieldset");
       var lg = fs && fs.querySelector("legend");
-      return lg ? lg.textContent.replace("*", "").trim() : el.name;
+      if (lg) return lg.textContent.replace("*", "").trim();
+      return el.name;
     }
     var label = document.querySelector('label[for="' + el.id + '"]');
-    return label ? (label.getAttribute("data-short") || label.textContent.replace("*", "").trim()) : el.name;
+    if (!label) return el.name;
+    return label.getAttribute("data-short") || label.textContent.replace("*", "").trim();
+  }
+
+  function errorElementFor(el) {
+    var key = el.id;
+    if (el.type === "radio") key = el.name;
+    return document.getElementById(key + "-error");
   }
 
   function validateForm(form) {
@@ -347,7 +358,7 @@
         if (seenRadio[el.name]) return;
         seenRadio[el.name] = true;
       }
-      var errEl = document.getElementById((el.type === "radio" ? el.name : el.id) + "-error");
+      var errEl = errorElementFor(el);
       var msg = "";
       var v = el.validity;
       if (!v.valid) {
@@ -361,7 +372,8 @@
       } else if (el.minLength > 0 && el.value.trim().length > 0 && el.value.trim().length < el.minLength) {
         msg = MESSAGES.tooShort(fieldLabel(el), el);
       }
-      var targets = el.type === "radio" ? $all('input[name="' + el.name + '"]', form) : [el];
+      var targets = [el];
+      if (el.type === "radio") targets = $all('input[name="' + el.name + '"]', form);
       targets.forEach(function (t) {
         if (msg) t.setAttribute("aria-invalid", "true"); else t.removeAttribute("aria-invalid");
       });
@@ -375,9 +387,10 @@
     var box = form.querySelector(".error-summary");
     if (!box) return;
     if (!errors.length) { box.hidden = true; box.innerHTML = ""; return; }
+    var countText = errors.length + " Fehler";
+    if (errors.length === 1) countText = "einen Fehler";
     box.innerHTML =
-      '<h2 id="' + form.id + '-summary-title" tabindex="-1">Bitte korrigieren Sie ' +
-      (errors.length === 1 ? "einen Fehler" : errors.length + " Fehler") + '</h2>' +
+      '<h2 id="' + form.id + '-summary-title" tabindex="-1">Bitte korrigieren Sie ' + countText + '</h2>' +
       '<ul>' + errors.map(function (er) {
         return '<li><a href="#' + er.el.id + '">' + escapeHTML(er.msg) + '</a></li>';
       }).join("") + '</ul>';
@@ -405,7 +418,7 @@
     });
   }
   function validateField(el) {
-    var errEl = document.getElementById((el.type === "radio" ? el.name : el.id) + "-error");
+    var errEl = errorElementFor(el);
     if (el.validity.valid && !(el.minLength > 0 && el.value.trim().length < el.minLength && el.value.trim().length > 0)) {
       el.removeAttribute("aria-invalid");
       if (errEl) errEl.textContent = "";
@@ -503,9 +516,10 @@
     }
     if (!track) return;
     track.mode = "showing";
-    function sync() { btn.setAttribute("aria-pressed", track.mode === "showing" ? "true" : "false"); }
+    function sync() { btn.setAttribute("aria-pressed", String(track.mode === "showing")); }
     btn.addEventListener("click", function () {
-      track.mode = track.mode === "showing" ? "hidden" : "showing";
+      if (track.mode === "showing") track.mode = "hidden";
+      else track.mode = "showing";
       sync();
     });
     // Falls die Untertitel über die Videosteuerung umgeschaltet werden

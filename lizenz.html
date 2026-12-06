@@ -16,6 +16,24 @@
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
+<section id="consent" class="consent" aria-labelledby="consent-title" hidden>
+  <div class="wrap consent-inner">
+    <h2 id="consent-title">Cookies und lokale Speicherung</h2>
+    <!-- TODO RECHTLICH: Cookie-Banner-Text (Zweck, Rechtsgrundlage, Widerruf, Link zur Datenschutzerklärung) -->
+    <div class="legal-todo" role="note"><strong>[[RECHTLICH AUSFÜLLEN: Cookie-Banner-Text – Zweck der Speicherung, Rechtsgrundlage, Hinweis auf Widerruf, Link zur Datenschutzerklärung]]</strong></div>
+    <fieldset>
+      <legend>Kategorien</legend>
+      <div class="check"><input type="checkbox" id="consent-necessary" checked disabled><label for="consent-necessary">Notwendig (Warenkorb, Einstellungen) – immer aktiv</label></div>
+      <div class="check"><input type="checkbox" id="consent-analytics"><label for="consent-analytics">Analyse (Attrappe, nur lokal im Browser)</label></div>
+    </fieldset>
+    <div class="consent-actions">
+      <button type="button" class="btn btn-small" data-consent="all">Alle akzeptieren</button>
+      <button type="button" class="btn btn-small" data-consent="necessary">Nur notwendige</button>
+      <button type="button" class="btn btn-small btn-ghost" data-consent="save">Auswahl speichern</button>
+    </div>
+  </div>
+</section>
+
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="index.html" aria-label="Nachtsilber Interactive – zur Startseite"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><circle cx="32" cy="9" r="4"/><path d="M23 19l4-6h10l4 6z"/><rect x="21" y="19" width="22" height="28" rx="2"/><path d="M18 47h28l-4 6H22z"/></g><path fill="#f3e2c8" d="M32 25c6 7 5 14 0 17-5-3-6-10 0-17z"/></svg><span>Nachtsilber</span></a>
@@ -25,7 +43,7 @@
         <li><a href="shop.html">Shop</a></li>
         <li><a href="ueber-uns.html">Über uns</a></li>
         <li><a href="news.html">News</a></li>
-        <li><a href="kontakt.html">Support</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
       </ul>
     </nav>
     <a class="cart-link" href="warenkorb.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-label">Warenkorb</span> <span class="cart-count" data-cart-count>0</span><span class="visually-hidden"> Artikel</span></a>
@@ -91,23 +109,6 @@
   </div>
 </footer>
 
-<section id="consent" class="consent" aria-labelledby="consent-title" hidden>
-  <div class="wrap consent-inner">
-    <h2 id="consent-title">Cookies und lokale Speicherung</h2>
-    <!-- TODO RECHTLICH: Cookie-Banner-Text (Zweck, Rechtsgrundlage, Widerruf, Link zur Datenschutzerklärung) -->
-    <div class="legal-todo" role="note"><strong>[[RECHTLICH AUSFÜLLEN: Cookie-Banner-Text – Zweck der Speicherung, Rechtsgrundlage, Hinweis auf Widerruf, Link zur Datenschutzerklärung]]</strong></div>
-    <fieldset>
-      <legend>Kategorien</legend>
-      <div class="check"><input type="checkbox" id="consent-necessary" checked disabled><label for="consent-necessary">Notwendig (Warenkorb, Einstellungen) – immer aktiv</label></div>
-      <div class="check"><input type="checkbox" id="consent-analytics"><label for="consent-analytics">Analyse (Attrappe, nur lokal im Browser)</label></div>
-    </fieldset>
-    <div class="consent-actions">
-      <button type="button" class="btn btn-small" data-consent="all">Alle akzeptieren</button>
-      <button type="button" class="btn btn-small" data-consent="necessary">Nur notwendige</button>
-      <button type="button" class="btn btn-small btn-ghost" data-consent="save">Auswahl speichern</button>
-    </div>
-  </div>
-</section>
 
 <div id="live-region" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
 </body>
